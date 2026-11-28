@@ -44,8 +44,13 @@ export default function HomePage() {
 
           <aside className="glass-card card-interactive profile-card" aria-label="Developer and creator profile">
             <div className="profile-head">
-              <div className="avatar-monogram" aria-hidden="true">
-                SS
+              <div className="avatar-portrait">
+                <img
+                  src="/images/sajal-portrait.jpg"
+                  alt="Sajal Srivastava portrait"
+                  width={78}
+                  height={78}
+                />
               </div>
               <div>
                 <h2>Sajal Srivastava</h2>

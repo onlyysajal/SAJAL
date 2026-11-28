@@ -61,12 +61,14 @@ export const metadata: Metadata = {
     title: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
     description:
       "Anime-cyber 3D Three.js & Next.js portfolio with falling sakura petals, Day/Night anime skies, and interactive cursor effects.",
+    images: ["/images/sajal-portrait.jpg"],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Sajal Srivastava — Aspiring Software Engineer & Creator",
     description:
       "Class 7 student learning AI, websites, and programming (@wtf_sajal).",
+    images: ["/images/sajal-portrait.jpg"],
   },
 };
 
@@ -76,6 +78,7 @@ const personSchema = {
   name: "Sajal Srivastava",
   alternateName: "wtf_sajal",
   url: "https://sajalsrivastava.netlify.app/",
+  image: "https://sajalsrivastava.netlify.app/images/sajal-portrait.jpg",
   email: "mailto:onlyy.sajal@gmail.com",
   birthDate: "2012-02-14",
   description:

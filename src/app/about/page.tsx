@@ -11,16 +11,33 @@ export default function AboutPage() {
   return (
     <>
       <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">Form 01 // About Me</p>
-          <h1 className="page-title">
-            Class 7 Today, <span className="gradient-text">Software Engineer</span> Tomorrow
-          </h1>
-          <p className="lead-copy">
-            I&apos;m Sajal Srivastava (born 14 February 2012) from Kanpur, Uttar Pradesh, India.
-            Right now I&apos;m a Class 7 student sharpening my coding discipline — learning
-            how software, websites, 3D graphics, and Artificial Intelligence work.
-          </p>
+        <div className="container about-hero-grid">
+          <div>
+            <p className="eyebrow">Form 01 // About Me</p>
+            <h1 className="page-title">
+              Class 7 Today, <span className="gradient-text">Software Engineer</span> Tomorrow
+            </h1>
+            <p className="lead-copy" style={{ marginBottom: 0 }}>
+              I&apos;m Sajal Srivastava (born 14 February 2012) from Kanpur, Uttar Pradesh, India.
+              Right now I&apos;m a Class 7 student sharpening my coding discipline — learning
+              how software, websites, 3D graphics, and Artificial Intelligence work.
+            </p>
+          </div>
+
+          <figure className="glass-card card-interactive portrait-showcase" style={{ margin: 0 }}>
+            <div className="portrait-frame">
+              <img
+                src="/images/sajal-portrait.jpg"
+                alt="Sajal Srivastava"
+                width={300}
+                height={300}
+              />
+            </div>
+            <figcaption className="portrait-caption">
+              <span>Sajal Srivastava</span>
+              <span>Kanpur · Class 7</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
