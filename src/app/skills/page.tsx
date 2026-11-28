@@ -4,22 +4,22 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Skills & Learning",
   description:
-    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, AI, programming fundamentals, and design.",
+    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, AI, programming fundamentals, and anime-cyber UI design.",
 };
 
 const SKILL_GROUPS = [
   {
     badge: "Actively Learning",
     badgeClass: "tag",
-    title: "Web Development",
+    title: "Web & 3D Development",
     description:
-      "Creating responsive, multi-page websites that work smoothly across phones, tablets, and desktops.",
+      "Creating responsive, multi-page websites and interactive Three.js 3D scenes across phones, tablets, and desktops.",
     items: [
       "HTML5 & Semantic Structure",
-      "Modern CSS3 & Responsive Layouts",
-      "JavaScript & TypeScript Basics",
+      "Modern CSS3, Glassmorphism & Cyber Animations",
+      "JavaScript & TypeScript Fundamentals",
       "Next.js App Router (Static Export)",
-      "Three.js 3D WebGL Scenes",
+      "Three.js 3D WebGL & Falling Sakura Physics",
     ],
   },
   {
@@ -27,37 +27,37 @@ const SKILL_GROUPS = [
     badgeClass: "tag tag-green",
     title: "Artificial Intelligence",
     description:
-      "Studying how AI works, using AI coding tools effectively, and preparing to build AI-assisted projects.",
+      "Studying how AI works, experimenting with AI coding workflows, and preparing to build intelligent web tools.",
     items: [
       "AI Concepts & Prompt Engineering",
-      "Workflow Automation Ideas",
+      "Workflow & Learning Automation",
       "Python & Logic Foundations",
-      "Problem Decomposition",
+      "Creative Problem Solving",
     ],
   },
   {
-    badge: "Core Focus",
-    badgeClass: "tag",
+    badge: "Core Discipline",
+    badgeClass: "tag tag-crimson",
     title: "Software Engineering Basics",
     description:
-      "Building real-world developer habits early while studying in Class 7.",
+      "Building real-world engineering habits early while studying in Class 7.",
     items: [
       "Git Version Control & GitHub",
-      "Hosting & Deployment (Netlify)",
-      "SEO & Google Search Console",
-      "Debugging & Clean Code Habits",
+      "Cloud Deployment (Netlify)",
+      "SEO, Sitemaps & Google Search Console",
+      "Debugging & Responsive Testing",
     ],
   },
   {
     badge: "Creative Edge",
     badgeClass: "tag tag-amber",
-    title: "Design & Aesthetics",
+    title: "Anime Aesthetics & Design",
     description:
-      "Bringing my aesthetic social influencer (@wtf_sajal) and fashion design perspective into digital UI.",
+      "Bringing my aesthetic social influencer (@wtf_sajal) and fashion design perspective into expressive digital UI.",
     items: [
-      "Clean Visual Hierarchy & Typography",
-      "Dark & Light Theme Design",
-      "Fashion Styling & Color Balance",
+      "Anime-Cyber Visual Direction",
+      "Day & Night Atmospheric Theming",
+      "Fashion Styling & Color Harmony",
       "Social Storytelling (@wtf_sajal)",
     ],
   },
@@ -68,13 +68,13 @@ export default function SkillsPage() {
     <>
       <section className="page-header">
         <div className="container">
-          <p className="eyebrow">02 / Skills &amp; Learning</p>
+          <p className="eyebrow">Form 02 // Skills &amp; Learning</p>
           <h1 className="page-title">
             What I&apos;m <span className="gradient-text">Learning &amp; Practicing</span>
           </h1>
           <p className="lead-copy">
-            As a Class 7 student aiming for Software Engineering, I focus on learning by
-            building real things on the web and experimenting with AI and 3D graphics.
+            As a Class 7 student aiming for Software Engineering, I learn by building real
+            interactive web apps, AI experiments, and 3D graphics.
           </p>
         </div>
       </section>

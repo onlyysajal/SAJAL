@@ -1,23 +1,25 @@
 :root {
-  --bg: #070b14;
-  --bg-elevated: rgba(15, 23, 42, 0.72);
-  --surface: rgba(17, 25, 44, 0.76);
-  --surface-hover: rgba(30, 41, 68, 0.85);
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(96, 165, 250, 0.35);
+  --bg: #050816;
+  --bg-elevated: rgba(9, 13, 30, 0.72);
+  --surface: rgba(14, 19, 42, 0.72);
+  --surface-hover: rgba(24, 33, 68, 0.84);
+  --text: #f8fafc;
+  --text-muted: #a5b4fc;
+  --border: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(244, 63, 94, 0.52);
 
-  --accent: #60a5fa;
-  --accent-strong: #3b82f6;
-  --accent-secondary: #a78bfa;
-  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-secondary: #f43f5e;
+  --accent-violet: #a855f7;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --crimson-soft: rgba(244, 63, 94, 0.16);
   --green: #34d399;
-  --green-soft: rgba(52, 211, 153, 0.14);
+  --green-soft: rgba(52, 211, 153, 0.15);
   --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
+  --amber-soft: rgba(251, 191, 36, 0.15);
 
-  --shadow-card: 0 12px 40px rgba(2, 6, 23, 0.45);
+  --shadow-card: 0 14px 42px rgba(2, 6, 23, 0.55);
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 24px;
@@ -29,25 +31,27 @@
 }
 
 [data-theme="light"] {
-  --bg: #f6f8fc;
-  --bg-elevated: rgba(255, 255, 255, 0.86);
-  --surface: rgba(255, 255, 255, 0.88);
-  --surface-hover: rgba(255, 255, 255, 0.98);
+  --bg: #eef6ff;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-hover: rgba(255, 255, 255, 0.94);
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(26, 115, 232, 0.35);
+  --border: rgba(225, 29, 72, 0.18);
+  --border-strong: rgba(2, 132, 199, 0.45);
 
-  --accent: #1a73e8;
-  --accent-strong: #1557b0;
-  --accent-secondary: #7c3aed;
-  --accent-soft: rgba(26, 115, 232, 0.1);
+  --accent: #e11d48;
+  --accent-strong: #be123c;
+  --accent-secondary: #0284c7;
+  --accent-violet: #7c3aed;
+  --accent-soft: rgba(225, 29, 72, 0.1);
+  --crimson-soft: rgba(2, 132, 199, 0.12);
   --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.1);
+  --green-soft: rgba(5, 150, 105, 0.12);
   --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.1);
+  --amber-soft: rgba(217, 119, 6, 0.12);
 
-  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 12px 34px rgba(15, 23, 42, 0.08);
 }
 
 *,
@@ -70,14 +74,14 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.35s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   margin: 0;
   letter-spacing: -0.025em;
-  line-height: 1.18;
+  line-height: 1.16;
 }
 
 p {
@@ -89,7 +93,206 @@ a {
   text-decoration: none;
 }
 
-/* Custom Cursor Motion (desktop fine pointer only) */
+/* =========================================================
+   ANIME NIGHT / DAY WORLD & THREE.JS BACKDROP
+========================================================= */
+.anime-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.anime-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(168, 85, 247, 0.22), transparent 45%),
+    radial-gradient(circle at 20% 28%, rgba(56, 189, 248, 0.16), transparent 50%),
+    linear-gradient(180deg, #040612 0%, #0d102b 52%, #1b1138 82%, #29133a 100%);
+  transition: opacity 0.45s ease, background 0.45s ease;
+}
+
+[data-theme="light"] .anime-sky {
+  background:
+    radial-gradient(circle at 80% 16%, rgba(253, 224, 71, 0.38), transparent 40%),
+    radial-gradient(circle at 25% 25%, rgba(244, 114, 182, 0.2), transparent 52%),
+    linear-gradient(180deg, #9ad4ff 0%, #d4eeff 46%, #fde2ed 82%, #fff1e6 100%);
+}
+
+/* Moon (Night) & Sun (Day) */
+.anime-celestial {
+  position: absolute;
+  top: clamp(72px, 11vh, 118px);
+  right: clamp(6%, 11vw, 14%);
+  width: clamp(76px, 10vw, 128px);
+  height: clamp(76px, 10vw, 128px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e0f2fe 48%, rgba(186, 230, 253, 0.8) 100%);
+  box-shadow:
+    0 0 42px rgba(186, 230, 253, 0.55),
+    0 0 110px rgba(168, 85, 247, 0.35);
+  transition: transform 0.6s ease, box-shadow 0.45s ease, background 0.45s ease;
+}
+
+[data-theme="light"] .anime-celestial {
+  background: radial-gradient(circle at 40% 40%, #fffbeb 0%, #fde047 55%, #fb923c 100%);
+  box-shadow:
+    0 0 48px rgba(250, 204, 21, 0.68),
+    0 0 120px rgba(251, 146, 60, 0.38);
+}
+
+/* Night Stars */
+.anime-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 80%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 9%, #bae6fd 80%, transparent 100%),
+    radial-gradient(1px 1px at 43% 24%, #ffffff 80%, transparent 100%),
+    radial-gradient(2px 2px at 61% 14%, #f9a8d4 80%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 74% 31%, #ffffff 80%, transparent 100%),
+    radial-gradient(1px 1px at 88% 22%, #bae6fd 80%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 19% 42%, #ffffff 80%, transparent 100%),
+    radial-gradient(1px 1px at 54% 38%, #e9d5ff 80%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 45%, #ffffff 80%, transparent 100%);
+  opacity: 0.85;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  transition: opacity 0.45s ease;
+}
+
+[data-theme="light"] .anime-stars {
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.55; }
+  100% { opacity: 0.95; }
+}
+
+/* Day Clouds */
+.anime-clouds {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+[data-theme="light"] .anime-clouds {
+  opacity: 0.82;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(1px);
+  box-shadow: 0 8px 24px rgba(148, 163, 184, 0.14);
+}
+
+.cloud-1 {
+  top: 15%;
+  left: -12%;
+  width: 240px;
+  height: 52px;
+  animation: driftCloud 46s linear infinite;
+}
+
+.cloud-2 {
+  top: 28%;
+  left: -20%;
+  width: 310px;
+  height: 64px;
+  animation: driftCloud 64s linear infinite 12s;
+}
+
+.cloud-3 {
+  top: 11%;
+  left: -16%;
+  width: 180px;
+  height: 40px;
+  animation: driftCloud 54s linear infinite 24s;
+}
+
+@keyframes driftCloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(135vw); }
+}
+
+/* Subtle Cyber Grid Horizon */
+.cyber-grid-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -12%;
+  height: 42vh;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 63, 94, 0.12) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(520px) rotateX(66deg);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 95%);
+  opacity: 0.6;
+}
+
+[data-theme="light"] .cyber-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(225, 29, 72, 0.1) 1px, transparent 1px);
+  opacity: 0.45;
+}
+
+/* Mountain & Torii Gate Horizon */
+.anime-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(140px, 26vh, 260px);
+}
+
+.horizon-far {
+  fill: rgba(30, 27, 75, 0.55);
+}
+
+.horizon-mid {
+  fill: rgba(17, 24, 58, 0.72);
+}
+
+.horizon-torii {
+  fill: rgba(244, 63, 94, 0.55);
+}
+
+.horizon-near {
+  fill: rgba(5, 8, 22, 0.88);
+}
+
+[data-theme="light"] .horizon-far {
+  fill: rgba(147, 197, 253, 0.48);
+}
+
+[data-theme="light"] .horizon-mid {
+  fill: rgba(99, 102, 241, 0.28);
+}
+
+[data-theme="light"] .horizon-torii {
+  fill: rgba(225, 29, 72, 0.62);
+}
+
+[data-theme="light"] .horizon-near {
+  fill: rgba(255, 241, 242, 0.86);
+}
+
+.three-canvas-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================================
+   CUSTOM ANIME CYBER CURSOR & CLICK KATANA SLASH FX
+========================================================= */
 @media (pointer: fine) {
   html.has-custom-cursor,
   html.has-custom-cursor * {
@@ -110,12 +313,13 @@ a {
 }
 
 .cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  margin-top: -4px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border-radius: 2px;
   background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
   transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, background-color 0.18s ease;
 }
 
@@ -125,42 +329,43 @@ a {
   margin-left: -6px;
   margin-top: -6px;
   background: var(--accent-secondary);
+  box-shadow: 0 0 14px var(--accent-secondary);
 }
 
 .cursor-ring {
-  width: 36px;
-  height: 36px;
-  margin-left: -18px;
-  margin-top: -18px;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
   border-radius: 50%;
   border: 1.5px solid var(--accent);
-  background: rgba(96, 165, 250, 0.05);
+  box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.18);
   transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
 }
 
 .cursor-ring--active {
-  width: 54px;
-  height: 54px;
-  margin-left: -27px;
-  margin-top: -27px;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
   border-color: var(--accent-secondary);
-  background: rgba(167, 139, 250, 0.12);
+  background: rgba(244, 63, 94, 0.12);
 }
 
 .cursor-ring--pressed {
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
 }
 
 .cursor-glow {
-  width: 320px;
-  height: 320px;
-  margin-left: -160px;
-  margin-top: -160px;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.14) 0%, rgba(167, 139, 250, 0.06) 40%, transparent 72%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(244, 63, 94, 0.08) 42%, transparent 72%);
   z-index: 1;
 }
 
@@ -172,15 +377,108 @@ a {
   }
 }
 
-/* Three.js WebGL Backdrop */
-.three-backdrop {
+/* Global Anime Click Katana Slash + Shockwave */
+.anime-click-fx {
   position: fixed;
-  inset: 0;
-  z-index: 0;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  overflow: hidden;
+  z-index: 9998;
 }
 
+.anime-slash {
+  position: absolute;
+  left: -72px;
+  top: -2px;
+  width: 144px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ffffff, var(--accent), var(--accent-secondary), transparent);
+  box-shadow: 0 0 18px var(--accent), 0 0 28px var(--accent-secondary);
+  transform: rotate(var(--slash-angle, -35deg)) scaleX(0.15);
+  animation: katanaSlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes katanaSlash {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--slash-angle, -35deg)) scaleX(0.1) scaleY(1.8);
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(var(--slash-angle, -35deg)) scaleX(1.18) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--slash-angle, -35deg)) scaleX(1.45) scaleY(0.15);
+  }
+}
+
+.anime-shockwave {
+  position: absolute;
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 16px var(--accent-secondary);
+  animation: cyberShockwave 0.48s ease-out forwards;
+}
+
+@keyframes cyberShockwave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.anime-spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fda4af;
+  box-shadow: 0 0 10px var(--accent-secondary);
+  animation: sparkFly 0.52s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 24px), var(--ty, -24px), 0) scale(0.15);
+  }
+}
+
+.anime-section-pulse {
+  animation: sectionPulse 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sectionPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), var(--shadow-card);
+  }
+  45% {
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.32), 0 0 0 3px rgba(56, 189, 248, 0.35);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* =========================================================
+   APP SHELL, NAVBAR & ENHANCED CYBER CARDS
+========================================================= */
 .app-shell {
   position: relative;
   z-index: 2;
@@ -198,14 +496,26 @@ a {
   margin-inline: auto;
 }
 
-/* Navbar */
+/* Demon Slayer Ichimatsu Haori Accent Micro-Strip */
+.haori-accent-bar {
+  height: 3px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 18px,
+    var(--accent-secondary) 18px 36px,
+    var(--accent-violet) 36px 54px
+  );
+  opacity: 0.9;
+}
+
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--bg-elevated);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -214,7 +524,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: 72px;
+  height: 70px;
 }
 
 .brand {
@@ -226,7 +536,7 @@ a {
 .brand-badge {
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 11px;
   background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
   color: #ffffff;
   display: grid;
@@ -235,6 +545,7 @@ a {
   font-weight: 700;
   font-size: 0.95rem;
   flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(244, 63, 94, 0.28);
 }
 
 .brand-copy {
@@ -250,7 +561,8 @@ a {
 }
 
 .brand-copy small {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
@@ -266,7 +578,7 @@ a {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: color 0.16s ease, background-color 0.16s ease;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
 
 .nav-links a:hover,
@@ -278,6 +590,7 @@ a {
 .nav-links a.active {
   color: var(--accent);
   font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .topbar-actions {
@@ -286,23 +599,50 @@ a {
   gap: 0.55rem;
 }
 
-/* Buttons & Chips */
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: border-color 0.18s ease, transform 0.16s ease;
+}
+
+.theme-pill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.35rem;
+  padding: 0.76rem 1.4rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.93rem;
   border: 1px solid transparent;
-  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-sm {
@@ -313,11 +653,11 @@ a {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-strong), var(--accent-secondary));
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28);
+  box-shadow: 0 6px 22px rgba(244, 63, 94, 0.28);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.38);
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.36);
 }
 
 .btn-tonal {
@@ -342,20 +682,14 @@ a {
 }
 
 .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
   display: grid;
   place-items: center;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.icon-btn:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
 }
 
 .icon-btn svg {
@@ -367,30 +701,65 @@ a {
   display: none;
 }
 
-/* Glass Cards */
+/* Cyber Glass Cards with subtle HUD corner accents */
 .glass-card {
+  position: relative;
   background: var(--surface);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-card::before,
+.glass-card::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.glass-card::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  border-top-left-radius: 4px;
+}
+
+.glass-card::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid var(--accent-secondary);
+  border-right: 2px solid var(--accent-secondary);
+  border-bottom-right-radius: 4px;
 }
 
 .card-interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--border-strong);
   background: var(--surface-hover);
 }
 
-/* Page Layouts */
+.card-interactive:hover::before,
+.card-interactive:hover::after {
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+}
+
+/* Page Sections & Typography */
 .page-section {
-  padding: 3.5rem 0;
+  padding: 3.25rem 0;
 }
 
 .page-header {
-  padding: 3.5rem 0 1.75rem;
+  padding: 3.25rem 0 1.5rem;
 }
 
 .eyebrow {
@@ -401,7 +770,7 @@ a {
   font-size: 0.78rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--accent);
   margin-bottom: 0.75rem;
 }
@@ -429,7 +798,7 @@ a {
 }
 
 .hero-section {
-  padding: 4.5rem 0 3rem;
+  padding: 4.25rem 0 2.75rem;
 }
 
 .hero-grid {
@@ -440,9 +809,9 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 5vw, 3.7rem);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
   font-weight: 700;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .page-title {
@@ -452,7 +821,7 @@ a {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+  background: linear-gradient(120deg, var(--accent), #f472b6, var(--accent-secondary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -480,7 +849,7 @@ a {
 }
 
 .hint-banner {
-  margin-top: 1.5rem;
+  margin-top: 1.4rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--text-muted);
@@ -488,7 +857,7 @@ a {
 
 /* Profile Card */
 .profile-card {
-  padding: 1.75rem;
+  padding: 1.8rem;
 }
 
 .profile-head {
@@ -510,6 +879,7 @@ a {
   font-size: 1.35rem;
   font-weight: 700;
   flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.25);
 }
 
 .profile-head h2 {
@@ -519,7 +889,7 @@ a {
 .profile-handle {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .meta-list {
@@ -564,12 +934,17 @@ a {
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   padding: 0.32rem 0.72rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--border);
+}
+
+.tag-crimson {
+  background: var(--crimson-soft);
+  color: var(--accent-secondary);
 }
 
 .tag-green {
@@ -667,6 +1042,12 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.9rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.channel-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .channel-card strong {
@@ -703,7 +1084,7 @@ a {
   padding: 0.72rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--bg-elevated);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -731,7 +1112,7 @@ a {
 .footer {
   border-top: 1px solid var(--border);
   background: var(--bg-elevated);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   padding: 2rem 0;
   margin-top: 2rem;
 }
@@ -764,7 +1145,7 @@ a {
   color: var(--accent);
 }
 
-/* Responsive Breakpoints (Tablet + Mobile) */
+/* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -795,10 +1176,11 @@ a {
   .nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 73px;
     left: 0;
     right: 0;
-    background: var(--bg);
+    background: var(--bg-elevated);
+    backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
     padding: 0.85rem 1.25rem 1.15rem;
     flex-direction: column;
@@ -815,11 +1197,15 @@ a {
   }
 
   .hero-section {
-    padding: 2.75rem 0 2rem;
+    padding: 2.5rem 0 1.75rem;
   }
 
   .page-section,
   .page-header {
-    padding: 2.25rem 0 1.5rem;
+    padding: 2.1rem 0 1.4rem;
+  }
+
+  .brand-copy small {
+    display: none;
   }
 }

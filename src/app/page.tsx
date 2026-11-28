@@ -9,7 +9,7 @@ export default function HomePage() {
           <div>
             <div className="status-chip">
               <span className="status-dot" aria-hidden="true" />
-              <span>Class 7 Student · Kanpur, India</span>
+              <span>Code Breathing · Class 7 · Kanpur, India</span>
             </div>
 
             <h1 className="hero-title">
@@ -17,19 +17,19 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-subtitle">
-              Aspiring Software Engineer · Learning AI, Web Dev &amp; Programming
+              Aspiring Software Engineer · Learning AI, Web Dev &amp; 3D UI
             </p>
 
             <p className="lead-copy">
-              I&apos;m a 14-year-old Class 7 student building my path toward Software
-              Engineering — exploring Artificial Intelligence, interactive websites
-              with Next.js &amp; Three.js, and modern programming alongside my creative
-              aesthetic work as <strong>@wtf_sajal</strong>.
+              I&apos;m a 14-year-old Class 7 student forging my path into Software
+              Engineering — learning Artificial Intelligence, Next.js, Three.js, and
+              modern programming while bringing anime-inspired visual craft from{" "}
+              <strong>@wtf_sajal</strong>.
             </p>
 
             <div className="hero-actions">
               <Link href="/projects/" className="btn btn-primary">
-                Explore Projects
+                Enter Projects Lab
               </Link>
               <Link href="/about/" className="btn btn-tonal">
                 About My Journey
@@ -38,11 +38,11 @@ export default function HomePage() {
             </div>
 
             <p className="hint-banner">
-              Tip: Move your mouse around to interact with the 3D Three.js scene &amp; cursor motion.
+              Click anywhere for anime katana slash FX · Toggle Night / Day mode in the top bar.
             </p>
           </div>
 
-          <aside className="glass-card profile-card" aria-label="Developer and creator profile">
+          <aside className="glass-card card-interactive profile-card" aria-label="Developer and creator profile">
             <div className="profile-head">
               <div className="avatar-monogram" aria-hidden="true">
                 SS
@@ -59,7 +59,7 @@ export default function HomePage() {
                 <dd>Class 7 Student</dd>
               </div>
               <div className="meta-row">
-                <dt>Future Goal</dt>
+                <dt>Future Domain</dt>
                 <dd>Software Engineering &amp; AI</dd>
               </div>
               <div className="meta-row">
@@ -91,10 +91,10 @@ export default function HomePage() {
             </dl>
 
             <div className="tag-row">
-              <span className="tag">Next.js</span>
-              <span className="tag">Three.js</span>
+              <span className="tag">Three.js Sakura</span>
+              <span className="tag tag-crimson">Cyber Katana FX</span>
               <span className="tag tag-green">AI Learner</span>
-              <span className="tag tag-amber">Fashion &amp; Aesthetics</span>
+              <span className="tag tag-amber">Next.js</span>
             </div>
           </aside>
         </div>
@@ -103,25 +103,25 @@ export default function HomePage() {
       <section className="page-section">
         <div className="container">
           <div className="section-heading">
-            <p className="eyebrow">Explore Pages</p>
+            <p className="eyebrow">Breathing Forms // Explore Pages</p>
             <h2>Built to Grow With My Coding Journey</h2>
             <p className="muted-text">
-              Jump into each page to see what I&apos;m learning, building, and dreaming to create next.
+              Click any card below to trigger the anime energy burst and explore each chapter.
             </p>
           </div>
 
           <div className="grid-4">
             <Link href="/about/" className="glass-card card-interactive card-pad">
-              <span className="tag">01 / About</span>
+              <span className="tag">Form 01 · About</span>
               <h3 style={{ marginTop: "0.85rem" }}>Student &amp; Story</h3>
               <p className="muted-text">
-                Class 7 student from Kanpur blending software curiosity with creative design.
+                Class 7 student from Kanpur blending software curiosity with creative aesthetics.
               </p>
               <span className="card-link-arrow">Read About Me &rarr;</span>
             </Link>
 
             <Link href="/skills/" className="glass-card card-interactive card-pad">
-              <span className="tag tag-green">02 / Skills</span>
+              <span className="tag tag-green">Form 02 · Skills</span>
               <h3 style={{ marginTop: "0.85rem" }}>Tech &amp; AI Stack</h3>
               <p className="muted-text">
                 Learning websites, Next.js, Three.js, Artificial Intelligence, and coding logic.
@@ -130,16 +130,16 @@ export default function HomePage() {
             </Link>
 
             <Link href="/projects/" className="glass-card card-interactive card-pad">
-              <span className="tag">03 / Projects</span>
+              <span className="tag tag-crimson">Form 03 · Projects</span>
               <h3 style={{ marginTop: "0.85rem" }}>Builds &amp; Lab</h3>
               <p className="muted-text">
-                Live websites, GitHub repositories, SEO setup, and upcoming AI experiments.
+                3D Three.js portfolio, GitHub repo, SEO setup, and upcoming AI experiments.
               </p>
               <span className="card-link-arrow">View Projects &rarr;</span>
             </Link>
 
             <Link href="/contact/" className="glass-card card-interactive card-pad">
-              <span className="tag tag-amber">04 / Contact</span>
+              <span className="tag tag-amber">Form 04 · Contact</span>
               <h3 style={{ marginTop: "0.85rem" }}>Connect</h3>
               <p className="muted-text">
                 Reach out via email, Instagram (@wtf_sajal), or GitHub for tech &amp; creative chats.

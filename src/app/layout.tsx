@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import AnimeClickFX from "@/components/AnimeClickFX";
 import CursorMotion from "@/components/CursorMotion";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -27,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#070b14",
+  themeColor: "#050816",
 };
 
 export const metadata: Metadata = {
@@ -37,15 +38,15 @@ export const metadata: Metadata = {
     template: "%s | Sajal Srivastava",
   },
   description:
-    "Interactive 3D Next.js & Three.js portfolio of Sajal Srivastava — Class 7 student from Kanpur, India pursuing Software Engineering, AI, Web Development, and Programming (@wtf_sajal).",
+    "Demon Slayer inspired anime-cyber 3D portfolio of Sajal Srivastava — Class 7 student from Kanpur, India pursuing Software Engineering, AI, Web Development & Programming (@wtf_sajal).",
   keywords: [
     "Sajal Srivastava",
     "Class 7 Student",
     "Aspiring Software Engineer",
     "AI Learner",
-    "Web Developer",
     "Three.js Portfolio",
     "Next.js Portfolio",
+    "Demon Slayer Theme Portfolio",
     "wtf_sajal",
     "Kanpur",
   ],
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Sajal Srivastava",
     title: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
     description:
-      "3D Next.js & Three.js portfolio of Sajal Srivastava — learning AI, web development, and software engineering from Kanpur, India.",
+      "Anime-cyber 3D Three.js & Next.js portfolio with falling sakura petals, Day/Night anime skies, and interactive cursor effects.",
   },
   twitter: {
     card: "summary",
@@ -118,6 +119,7 @@ export default function RootLayout({
         />
         <ThreeCanvas />
         <CursorMotion />
+        <AnimeClickFX />
         <div className="app-shell">
           <Navbar />
           <main className="main-content">{children}</main>

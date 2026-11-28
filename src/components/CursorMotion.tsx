@@ -30,13 +30,15 @@ export default function CursorMotion() {
       const opacity = show ? "1" : "0";
       dot.style.opacity = opacity;
       ring.style.opacity = opacity;
-      glow.style.opacity = show ? "0.85" : "0";
+      glow.style.opacity = show ? "0.9" : "0";
     };
 
     const isInteractive = (target: EventTarget | null): boolean => {
       if (!(target instanceof Element)) return false;
       return Boolean(
-        target.closest("a, button, input, textarea, select, [data-cursor='interactive']")
+        target.closest(
+          "a, button, input, textarea, select, .card-interactive, [data-cursor='interactive']"
+        )
       );
     };
 
@@ -45,7 +47,7 @@ export default function CursorMotion() {
       mouse.y = e.clientY;
       if (!visible) setVisibility(true);
 
-      dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
+      dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) rotate(45deg)`;
 
       if (isInteractive(e.target)) {
         ring.classList.add("cursor-ring--active");
@@ -56,14 +58,8 @@ export default function CursorMotion() {
       }
     };
 
-    const onPointerDown = () => {
-      ring.classList.add("cursor-ring--pressed");
-    };
-
-    const onPointerUp = () => {
-      ring.classList.remove("cursor-ring--pressed");
-    };
-
+    const onPointerDown = () => ring.classList.add("cursor-ring--pressed");
+    const onPointerUp = () => ring.classList.remove("cursor-ring--pressed");
     const onMouseLeave = () => setVisibility(false);
 
     const animate = () => {

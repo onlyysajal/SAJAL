@@ -13,13 +13,13 @@ export default function ContactPage() {
     <>
       <section className="page-header">
         <div className="container">
-          <p className="eyebrow">04 / Contact</p>
+          <p className="eyebrow">Form 04 // Contact</p>
           <h1 className="page-title">
             Let&apos;s <span className="gradient-text">Connect</span>
           </h1>
           <p className="lead-copy">
-            Want to talk about coding, AI, web development, or creative collaborations?
-            Reach out through any of the channels below.
+            Want to talk about coding, AI, web development, anime UI, or creative
+            collaborations? Reach out through any channel below.
           </p>
         </div>
       </section>
@@ -45,7 +45,7 @@ export default function ContactPage() {
               </div>
 
               <a
-                className="channel-card card-interactive"
+                className="channel-card"
                 href="https://github.com/onlyysajal/SAJAL"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -58,7 +58,7 @@ export default function ContactPage() {
               </a>
 
               <a
-                className="channel-card card-interactive"
+                className="channel-card"
                 href="https://instagram.com/wtf_sajal"
                 target="_blank"
                 rel="noopener noreferrer"
