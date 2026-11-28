@@ -94,7 +94,7 @@ a {
 }
 
 /* =========================================================
-   ANIME NIGHT / DAY WORLD & THREE.JS BACKDROP
+   ANIME NIGHT / DAY IMAGE WORLD & THREE.JS BACKDROP
 ========================================================= */
 .anime-world {
   position: fixed;
@@ -104,120 +104,53 @@ a {
   overflow: hidden;
 }
 
-.anime-sky {
+.anime-bg-parallax {
+  position: absolute;
+  inset: -2%;
+  transform: scale(1.04);
+  will-change: transform;
+}
+
+.anime-bg-layer {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 78% 18%, rgba(168, 85, 247, 0.22), transparent 45%),
-    radial-gradient(circle at 20% 28%, rgba(56, 189, 248, 0.16), transparent 50%),
-    linear-gradient(180deg, #040612 0%, #0d102b 52%, #1b1138 82%, #29133a 100%);
-  transition: opacity 0.45s ease, background 0.45s ease;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: opacity 0.55s ease;
 }
 
-[data-theme="light"] .anime-sky {
-  background:
-    radial-gradient(circle at 80% 16%, rgba(253, 224, 71, 0.38), transparent 40%),
-    radial-gradient(circle at 25% 25%, rgba(244, 114, 182, 0.2), transparent 52%),
-    linear-gradient(180deg, #9ad4ff 0%, #d4eeff 46%, #fde2ed 82%, #fff1e6 100%);
+.anime-bg-night {
+  background-image: url("/images/anime-night-bg.jpg");
+  opacity: 1;
 }
 
-/* Moon (Night) & Sun (Day) */
-.anime-celestial {
-  position: absolute;
-  top: clamp(72px, 11vh, 118px);
-  right: clamp(6%, 11vw, 14%);
-  width: clamp(76px, 10vw, 128px);
-  height: clamp(76px, 10vw, 128px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e0f2fe 48%, rgba(186, 230, 253, 0.8) 100%);
-  box-shadow:
-    0 0 42px rgba(186, 230, 253, 0.55),
-    0 0 110px rgba(168, 85, 247, 0.35);
-  transition: transform 0.6s ease, box-shadow 0.45s ease, background 0.45s ease;
-}
-
-[data-theme="light"] .anime-celestial {
-  background: radial-gradient(circle at 40% 40%, #fffbeb 0%, #fde047 55%, #fb923c 100%);
-  box-shadow:
-    0 0 48px rgba(250, 204, 21, 0.68),
-    0 0 120px rgba(251, 146, 60, 0.38);
-}
-
-/* Night Stars */
-.anime-stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 80%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 28% 9%, #bae6fd 80%, transparent 100%),
-    radial-gradient(1px 1px at 43% 24%, #ffffff 80%, transparent 100%),
-    radial-gradient(2px 2px at 61% 14%, #f9a8d4 80%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 74% 31%, #ffffff 80%, transparent 100%),
-    radial-gradient(1px 1px at 88% 22%, #bae6fd 80%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 19% 42%, #ffffff 80%, transparent 100%),
-    radial-gradient(1px 1px at 54% 38%, #e9d5ff 80%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 92% 45%, #ffffff 80%, transparent 100%);
-  opacity: 0.85;
-  animation: twinkle 5s ease-in-out infinite alternate;
-  transition: opacity 0.45s ease;
-}
-
-[data-theme="light"] .anime-stars {
+.anime-bg-day {
+  background-image: url("/images/anime-day-bg.jpg");
   opacity: 0;
 }
 
-@keyframes twinkle {
-  0% { opacity: 0.55; }
-  100% { opacity: 0.95; }
+[data-theme="light"] .anime-bg-night {
+  opacity: 0;
 }
 
-/* Day Clouds */
-.anime-clouds {
+[data-theme="light"] .anime-bg-day {
+  opacity: 1;
+}
+
+.anime-bg-scrim {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 0.45s ease;
+  background:
+    radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(4, 6, 18, 0.36) 0%, rgba(5, 8, 22, 0.5) 55%, rgba(5, 8, 22, 0.72) 100%);
+  transition: background 0.45s ease;
 }
 
-[data-theme="light"] .anime-clouds {
-  opacity: 0.82;
-}
-
-.cloud {
-  position: absolute;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  filter: blur(1px);
-  box-shadow: 0 8px 24px rgba(148, 163, 184, 0.14);
-}
-
-.cloud-1 {
-  top: 15%;
-  left: -12%;
-  width: 240px;
-  height: 52px;
-  animation: driftCloud 46s linear infinite;
-}
-
-.cloud-2 {
-  top: 28%;
-  left: -20%;
-  width: 310px;
-  height: 64px;
-  animation: driftCloud 64s linear infinite 12s;
-}
-
-.cloud-3 {
-  top: 11%;
-  left: -16%;
-  width: 180px;
-  height: 40px;
-  animation: driftCloud 54s linear infinite 24s;
-}
-
-@keyframes driftCloud {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(135vw); }
+[data-theme="light"] .anime-bg-scrim {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(253, 224, 71, 0.14), transparent 45%),
+    linear-gradient(180deg, rgba(241, 247, 255, 0.34) 0%, rgba(255, 248, 251, 0.42) 55%, rgba(255, 244, 248, 0.62) 100%);
 }
 
 /* Subtle Cyber Grid Horizon */
@@ -225,64 +158,22 @@ a {
   position: absolute;
   left: -20%;
   right: -20%;
-  bottom: -12%;
-  height: 42vh;
+  bottom: -14%;
+  height: 36vh;
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 63, 94, 0.12) 1px, transparent 1px);
-  background-size: 46px 46px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 63, 94, 0.11) 1px, transparent 1px);
+  background-size: 48px 48px;
   transform: perspective(520px) rotateX(66deg);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 95%);
-  opacity: 0.6;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 95%);
+  opacity: 0.42;
 }
 
 [data-theme="light"] .cyber-grid-floor {
   background-image:
-    linear-gradient(to right, rgba(2, 132, 199, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(225, 29, 72, 0.1) 1px, transparent 1px);
-  opacity: 0.45;
-}
-
-/* Mountain & Torii Gate Horizon */
-.anime-horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(140px, 26vh, 260px);
-}
-
-.horizon-far {
-  fill: rgba(30, 27, 75, 0.55);
-}
-
-.horizon-mid {
-  fill: rgba(17, 24, 58, 0.72);
-}
-
-.horizon-torii {
-  fill: rgba(244, 63, 94, 0.55);
-}
-
-.horizon-near {
-  fill: rgba(5, 8, 22, 0.88);
-}
-
-[data-theme="light"] .horizon-far {
-  fill: rgba(147, 197, 253, 0.48);
-}
-
-[data-theme="light"] .horizon-mid {
-  fill: rgba(99, 102, 241, 0.28);
-}
-
-[data-theme="light"] .horizon-torii {
-  fill: rgba(225, 29, 72, 0.62);
-}
-
-[data-theme="light"] .horizon-near {
-  fill: rgba(255, 241, 242, 0.86);
+    linear-gradient(to right, rgba(2, 132, 199, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(225, 29, 72, 0.09) 1px, transparent 1px);
+  opacity: 0.28;
 }
 
 .three-canvas-layer {

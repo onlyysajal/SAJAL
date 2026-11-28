@@ -19,7 +19,6 @@ function createSakuraPetalGeometry(): THREE.ShapeGeometry {
   const shape = new THREE.Shape();
   shape.moveTo(0, -0.14);
   shape.bezierCurveTo(0.11, -0.09, 0.14, 0.04, 0.06, 0.13);
-  // Characteristic cherry blossom notch at the tip
   shape.lineTo(0, 0.085);
   shape.lineTo(-0.06, 0.13);
   shape.bezierCurveTo(-0.14, 0.04, -0.11, -0.09, 0, -0.14);
@@ -28,6 +27,7 @@ function createSakuraPetalGeometry(): THREE.ShapeGeometry {
 
 export default function ThreeCanvas() {
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const bgParallaxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -68,7 +68,7 @@ export default function ThreeCanvas() {
             primary: 0xe11d48,
             secondary: 0x0284c7,
             ring: 0xec4899,
-            particle: 0xf59e0b,
+            particle: 0xfde047,
             petalColors: [0xf9a8d4, 0xf472b6, 0xfbcfe8, 0xfda4af],
           }
         : {
@@ -82,54 +82,42 @@ export default function ThreeCanvas() {
 
     let palette = getPalette();
 
-    // 1. Cyber-Anime Breathing Seal & Crystal Core
+    // 1. Delicate 3D Cyber-Breathing Seal (subtle so mountain & moon/sun stay vivid)
     const sealGroup = new THREE.Group();
-    sealGroup.position.set(isMobile ? 0 : 1.9, isMobile ? 0.85 : 0.12, -0.5);
+    sealGroup.position.set(isMobile ? 0 : 2.1, isMobile ? 0.9 : 0.15, -0.8);
     scene.add(sealGroup);
 
-    const coreGeo = new THREE.OctahedronGeometry(0.86, 0);
+    const coreGeo = new THREE.OctahedronGeometry(0.76, 0);
     const coreMat = new THREE.MeshBasicMaterial({
       color: palette.secondary,
       wireframe: true,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.24,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     sealGroup.add(coreMesh);
 
-    const outerGeo = new THREE.IcosahedronGeometry(1.52, 1);
+    const outerGeo = new THREE.IcosahedronGeometry(1.36, 1);
     const outerMat = new THREE.MeshBasicMaterial({
       color: palette.primary,
       wireframe: true,
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.16,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     sealGroup.add(outerMesh);
 
-    const innerRingGeo = new THREE.TorusGeometry(1.88, 0.016, 12, 96);
+    const innerRingGeo = new THREE.TorusGeometry(1.75, 0.014, 12, 96);
     const innerRingMat = new THREE.MeshBasicMaterial({
       color: palette.ring,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.28,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
     innerRing.rotation.x = Math.PI / 2.8;
     sealGroup.add(innerRing);
 
-    const outerRingGeo = new THREE.TorusGeometry(2.38, 0.014, 10, 64);
-    const outerRingMat = new THREE.MeshBasicMaterial({
-      color: palette.primary,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.28,
-    });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.rotation.x = -Math.PI / 3.2;
-    outerRing.rotation.y = Math.PI / 6;
-    sealGroup.add(outerRing);
-
-    // 2. Three.js Falling Sakura Petals
+    // 2. Three.js 3D Falling Sakura Petals (Mid amount for clean visual balance)
     const petalGeo = createSakuraPetalGeometry();
     const petalMats = palette.petalColors.map(
       (hex) =>
@@ -137,26 +125,26 @@ export default function ThreeCanvas() {
           color: hex,
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.82,
+          opacity: 0.88,
         })
     );
 
-    const petalCount = isMobile ? 42 : 90;
+    const petalCount = isMobile ? 24 : 48;
     const petals: PetalData[] = [];
     const petalGroup = new THREE.Group();
     scene.add(petalGroup);
 
-    const spawnBounds = { x: 11, y: 7.5, z: 5.5 };
+    const spawnBounds = { x: 10.5, y: 7.2, z: 5.0 };
 
     for (let i = 0; i < petalCount; i++) {
       const mat = petalMats[i % petalMats.length];
       const mesh = new THREE.Mesh(petalGeo, mat);
-      const scale = 0.55 + Math.random() * 0.75;
+      const scale = 0.62 + Math.random() * 0.72;
       mesh.scale.set(scale, scale, scale);
       mesh.position.set(
         (Math.random() - 0.5) * spawnBounds.x * 2,
         (Math.random() - 0.5) * spawnBounds.y * 2,
-        (Math.random() - 0.5) * spawnBounds.z - 0.5
+        (Math.random() - 0.5) * spawnBounds.z - 0.3
       );
       mesh.rotation.set(
         Math.random() * Math.PI,
@@ -167,24 +155,24 @@ export default function ThreeCanvas() {
 
       petals.push({
         mesh,
-        speedY: 0.012 + Math.random() * 0.018,
-        speedX: -0.005 - Math.random() * 0.01,
-        swayFreq: 0.9 + Math.random() * 1.4,
-        swayAmp: 0.008 + Math.random() * 0.014,
-        rotSpeedX: (Math.random() - 0.5) * 0.03,
-        rotSpeedY: (Math.random() - 0.5) * 0.035,
-        rotSpeedZ: (Math.random() - 0.5) * 0.025,
+        speedY: 0.011 + Math.random() * 0.015,
+        speedX: -0.004 - Math.random() * 0.008,
+        swayFreq: 0.85 + Math.random() * 1.25,
+        swayAmp: 0.007 + Math.random() * 0.012,
+        rotSpeedX: (Math.random() - 0.5) * 0.028,
+        rotSpeedY: (Math.random() - 0.5) * 0.032,
+        rotSpeedZ: (Math.random() - 0.5) * 0.022,
         phase: Math.random() * Math.PI * 2,
       });
     }
 
-    // 3. Fireflies (Night) / Sunlit Motes (Day)
-    const particleCount = isMobile ? 220 : 480;
+    // 3. Subtle Ambient Fireflies / Sunlit Motes
+    const particleCount = isMobile ? 75 : 150;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 20;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2.5;
+      positions[i * 3] = (Math.random() - 0.5) * 19;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 13;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 9 - 2;
     }
 
     const particlesGeo = new THREE.BufferGeometry();
@@ -193,12 +181,11 @@ export default function ThreeCanvas() {
       color: palette.particle,
       size: isMobile ? 0.05 : 0.04,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.52,
     });
     const particles = new THREE.Points(particlesGeo, particlesMat);
     scene.add(particles);
 
-    // Cursor + Scroll Reactivity
     const targetPointer = { x: 0, y: 0 };
     const currentPointer = { x: 0, y: 0 };
     let pointerVelocityX = 0;
@@ -208,7 +195,7 @@ export default function ThreeCanvas() {
       if (reducedMotion) return;
       const nextX = (e.clientX / window.innerWidth) * 2 - 1;
       const nextY = -(e.clientY / window.innerHeight) * 2 + 1;
-      pointerVelocityX = Math.max(-0.08, Math.min(0.08, (nextX - targetPointer.x) * 0.6));
+      pointerVelocityX = Math.max(-0.07, Math.min(0.07, (nextX - targetPointer.x) * 0.55));
       targetPointer.x = nextX;
       targetPointer.y = nextY;
     };
@@ -222,7 +209,7 @@ export default function ThreeCanvas() {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.position.z = mobileNow ? 8.6 : 6.8;
       camera.updateProjectionMatrix();
-      sealGroup.position.set(mobileNow ? 0 : 1.9, mobileNow ? 0.85 : 0.12, -0.5);
+      sealGroup.position.set(mobileNow ? 0 : 2.1, mobileNow ? 0.9 : 0.15, -0.8);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
@@ -230,7 +217,6 @@ export default function ThreeCanvas() {
     const themeObserver = new MutationObserver(() => {
       palette = getPalette();
       outerMat.color.setHex(palette.primary);
-      outerRingMat.color.setHex(palette.primary);
       coreMat.color.setHex(palette.secondary);
       innerRingMat.color.setHex(palette.ring);
       particlesMat.color.setHex(palette.particle);
@@ -260,32 +246,35 @@ export default function ThreeCanvas() {
       pointerVelocityX *= 0.92;
 
       if (!reducedMotion) {
-        // Cyber-Breathing 3D Seal rotation
-        outerMesh.rotation.y = elapsed * 0.18 + currentPointer.x * 0.5;
-        outerMesh.rotation.x = elapsed * 0.11 + currentPointer.y * 0.35;
+        outerMesh.rotation.y = elapsed * 0.16 + currentPointer.x * 0.45;
+        outerMesh.rotation.x = elapsed * 0.1 + currentPointer.y * 0.32;
 
-        coreMesh.rotation.y = -elapsed * 0.32 + currentPointer.x * 0.65;
-        coreMesh.rotation.z = elapsed * 0.22;
+        coreMesh.rotation.y = -elapsed * 0.28 + currentPointer.x * 0.6;
+        coreMesh.rotation.z = elapsed * 0.2;
 
-        innerRing.rotation.z = elapsed * 0.26;
-        innerRing.rotation.y = currentPointer.x * 0.35;
-
-        outerRing.rotation.z = -elapsed * 0.15;
-        outerRing.rotation.y = Math.PI / 6 + currentPointer.x * 0.3;
+        innerRing.rotation.z = elapsed * 0.24;
+        innerRing.rotation.y = currentPointer.x * 0.32;
 
         sealGroup.position.y =
-          (window.innerWidth < 768 ? 0.85 : 0.12) +
-          Math.sin(elapsed * 0.95) * 0.15 -
-          scrollFactor * 0.45;
+          (window.innerWidth < 768 ? 0.9 : 0.15) +
+          Math.sin(elapsed * 0.95) * 0.14 -
+          scrollFactor * 0.4;
 
-        // Falling Sakura Petals physics
+        // Subtle parallax shift on the anime background artwork
+        if (bgParallaxRef.current) {
+          const px = -currentPointer.x * 10;
+          const py = currentPointer.y * 8;
+          bgParallaxRef.current.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1.04)`;
+        }
+
+        // Falling 3D Sakura Petals
         for (let i = 0; i < petals.length; i++) {
           const p = petals[i];
           p.mesh.position.y -= p.speedY;
           p.mesh.position.x +=
             p.speedX +
             Math.sin(elapsed * p.swayFreq + p.phase) * p.swayAmp +
-            pointerVelocityX * 0.45;
+            pointerVelocityX * 0.42;
           p.mesh.rotation.x += p.rotSpeedX;
           p.mesh.rotation.y += p.rotSpeedY;
           p.mesh.rotation.z += p.rotSpeedZ;
@@ -301,11 +290,11 @@ export default function ThreeCanvas() {
           }
         }
 
-        particles.rotation.y = elapsed * 0.02 + currentPointer.x * 0.08;
-        particles.rotation.x = currentPointer.y * 0.05;
+        particles.rotation.y = elapsed * 0.02 + currentPointer.x * 0.06;
+        particles.rotation.x = currentPointer.y * 0.04;
 
-        camera.position.x = currentPointer.x * 0.3;
-        camera.position.y = currentPointer.y * 0.24;
+        camera.position.x = currentPointer.x * 0.26;
+        camera.position.y = currentPointer.y * 0.2;
         camera.lookAt(0, 0, 0);
       }
 
@@ -327,8 +316,6 @@ export default function ThreeCanvas() {
       outerMat.dispose();
       innerRingGeo.dispose();
       innerRingMat.dispose();
-      outerRingGeo.dispose();
-      outerRingMat.dispose();
       petalGeo.dispose();
       petalMats.forEach((m) => m.dispose());
       particlesGeo.dispose();
@@ -343,45 +330,15 @@ export default function ThreeCanvas() {
 
   return (
     <div className="anime-world" aria-hidden="true">
-      {/* Night & Day Anime Sky Layer */}
-      <div className="anime-sky" />
-      <div className="anime-celestial" />
-      <div className="anime-clouds">
-        <span className="cloud cloud-1" />
-        <span className="cloud cloud-2" />
-        <span className="cloud cloud-3" />
+      {/* Night & Day Anime Illustrated Backgrounds */}
+      <div ref={bgParallaxRef} className="anime-bg-parallax">
+        <div className="anime-bg-layer anime-bg-night" />
+        <div className="anime-bg-layer anime-bg-day" />
       </div>
-      <div className="anime-stars" />
+      <div className="anime-bg-scrim" />
       <div className="cyber-grid-floor" />
 
-      {/* Layered Demon-Slayer Inspired Mountain & Torii Horizon Silhouette */}
-      <svg
-        className="anime-horizon"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-      >
-        <path
-          className="horizon-far"
-          d="M0,245 L160,185 L310,220 L480,150 L670,210 L860,140 L1060,205 L1250,155 L1440,215 L1440,320 L0,320 Z"
-        />
-        <path
-          className="horizon-mid"
-          d="M0,275 L120,235 L280,265 L440,215 L610,260 L790,225 L980,270 L1180,220 L1340,260 L1440,245 L1440,320 L0,320 Z"
-        />
-        {/* Subtle Torii gate silhouette on the right ridge */}
-        <g className="horizon-torii" transform="translate(1155, 168)">
-          <rect x="6" y="14" width="6" height="58" rx="1" />
-          <rect x="44" y="14" width="6" height="58" rx="1" />
-          <path d="M-4,10 Q28,16 60,10 L58,17 Q28,21 -2,17 Z" />
-          <rect x="2" y="25" width="52" height="4" rx="1" />
-        </g>
-        <path
-          className="horizon-near"
-          d="M0,295 L220,272 L490,296 L760,274 L1040,294 L1290,276 L1440,292 L1440,320 L0,320 Z"
-        />
-      </svg>
-
-      {/* Three.js WebGL Layer (3D Sakura Petals + Cyber Seal + Particles) */}
+      {/* Three.js WebGL Layer (Mid-Amount Falling 3D Sakura Petals + Cyber Seal) */}
       <div ref={mountRef} className="three-canvas-layer" />
     </div>
   );
