@@ -16,12 +16,16 @@ export default function Navbar() {
   const pathname = usePathname() || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [sfxOn, setSfxOn] = useState(true);
 
   useEffect(() => {
     const saved = localStorage.getItem("sajal-theme");
     const initial = saved === "light" ? "light" : "dark";
     setTheme(initial);
     document.documentElement.setAttribute("data-theme", initial);
+
+    const savedSfx = localStorage.getItem("sajal-sfx");
+    setSfxOn(savedSfx !== "off");
   }, []);
 
   useEffect(() => {
@@ -33,6 +37,12 @@ export default function Navbar() {
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("sajal-theme", next);
+  };
+
+  const toggleSfx = () => {
+    const next = !sfxOn;
+    setSfxOn(next);
+    localStorage.setItem("sajal-sfx", next ? "on" : "off");
   };
 
   const isActive = (href: string) => {
@@ -66,6 +76,29 @@ export default function Navbar() {
         </nav>
 
         <div className="topbar-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            data-sfx-toggle="true"
+            onClick={toggleSfx}
+            aria-label={sfxOn ? "Mute katana slash sound" : "Enable katana slash sound"}
+            title={sfxOn ? "Katana Sound: ON" : "Katana Sound: OFF"}
+          >
+            {sfxOn ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            )}
+          </button>
+
           <button
             type="button"
             className="theme-pill"
