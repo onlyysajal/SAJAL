@@ -2,108 +2,87 @@
 
 import { useEffect, useRef } from "react";
 
+const KATANA_AUDIO_SRC = "/audio/katana-slash.mp3";
+
 export default function AnimeClickFX() {
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const noiseBufferRef = useRef<AudioBuffer | null>(null);
+  const katanaBufferRef = useRef<AudioBuffer | null>(null);
+  const rawAudioBytesRef = useRef<ArrayBuffer | null>(null);
+  const fallbackAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cancelled = false;
 
-    const ensureAudio = (): { ctx: AudioContext; noise: AudioBuffer } | null => {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return null;
+    // Preload raw MP3 bytes & HTMLAudio fallback
+    const preloadAudio = new Audio(KATANA_AUDIO_SRC);
+    preloadAudio.preload = "auto";
+    fallbackAudioRef.current = preloadAudio;
 
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === "suspended") {
-        void ctx.resume();
-      }
-
-      if (!noiseBufferRef.current) {
-        const length = Math.floor(ctx.sampleRate * 0.32);
-        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < length; i++) {
-          data[i] = Math.random() * 2 - 1;
+    fetch(KATANA_AUDIO_SRC)
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((buf) => {
+        if (!cancelled && buf) {
+          rawAudioBytesRef.current = buf;
         }
-        noiseBufferRef.current = buffer;
-      }
+      })
+      .catch(() => {
+        // Fallback HTMLAudioElement will handle playback
+      });
 
-      return { ctx, noise: noiseBufferRef.current };
+    const decodeIfNeeded = async (ctx: AudioContext) => {
+      if (katanaBufferRef.current || !rawAudioBytesRef.current) return;
+      try {
+        const copy = rawAudioBytesRef.current.slice(0);
+        const decoded = await ctx.decodeAudioData(copy);
+        if (!cancelled) {
+          katanaBufferRef.current = decoded;
+        }
+      } catch {
+        // Ignore decode failure and use HTMLAudio fallback
+      }
     };
 
     const playKatanaSlashSound = (isSectionOrInteractive: boolean) => {
       if (localStorage.getItem("sajal-sfx") === "off") return;
-      const audio = ensureAudio();
-      if (!audio) return;
 
-      const { ctx, noise } = audio;
-      const now = ctx.currentTime;
-      const pitchJitter = 0.94 + Math.random() * 0.12;
-      const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(isSectionOrInteractive ? 0.34 : 0.24, now);
-      masterGain.connect(ctx.destination);
+      const volume = isSectionOrInteractive ? 0.72 : 0.48;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
-      // 1. Razor-sharp air slice (sweeping bandpass noise)
-      const whooshSrc = ctx.createBufferSource();
-      whooshSrc.buffer = noise;
+      if (AudioCtx) {
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioCtx();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") {
+          void ctx.resume();
+        }
 
-      const whooshFilter = ctx.createBiquadFilter();
-      whooshFilter.type = "bandpass";
-      whooshFilter.Q.setValueAtTime(2.6, now);
-      whooshFilter.frequency.setValueAtTime(3600 * pitchJitter, now);
-      whooshFilter.frequency.exponentialRampToValueAtTime(420, now + 0.15);
+        if (katanaBufferRef.current) {
+          const source = ctx.createBufferSource();
+          source.buffer = katanaBufferRef.current;
+          // Slight natural speed variation so repeated clicks feel organic
+          source.playbackRate.value = 0.97 + Math.random() * 0.06;
 
-      const whooshGain = ctx.createGain();
-      whooshGain.gain.setValueAtTime(0.001, now);
-      whooshGain.gain.linearRampToValueAtTime(0.95, now + 0.015);
-      whooshGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          const gain = ctx.createGain();
+          gain.gain.value = volume;
+          source.connect(gain);
+          gain.connect(ctx.destination);
+          source.start(0);
+          return;
+        }
 
-      whooshSrc.connect(whooshFilter);
-      whooshFilter.connect(whooshGain);
-      whooshGain.connect(masterGain);
-      whooshSrc.start(now);
-      whooshSrc.stop(now + 0.18);
-
-      // 2. Metallic katana steel zing ("shing!")
-      const bladeFreqs = [2280 * pitchJitter, 3440 * pitchJitter];
-      bladeFreqs.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const oscGain = ctx.createGain();
-        osc.type = idx === 0 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq * 1.06, now + 0.01);
-        osc.frequency.exponentialRampToValueAtTime(freq * 0.92, now + 0.24);
-
-        oscGain.gain.setValueAtTime(0.001, now);
-        oscGain.gain.linearRampToValueAtTime(idx === 0 ? 0.22 : 0.14, now + 0.018);
-        oscGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
-
-        osc.connect(oscGain);
-        oscGain.connect(masterGain);
-        osc.start(now + 0.006);
-        osc.stop(now + 0.26);
-      });
-
-      // 3. Punchy impact transient on section / card / button clicks
-      if (isSectionOrInteractive) {
-        const thump = ctx.createOscillator();
-        const thumpGain = ctx.createGain();
-        thump.type = "sine";
-        thump.frequency.setValueAtTime(175, now);
-        thump.frequency.exponentialRampToValueAtTime(48, now + 0.075);
-
-        thumpGain.gain.setValueAtTime(0.32, now);
-        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-        thump.connect(thumpGain);
-        thumpGain.connect(masterGain);
-        thump.start(now);
-        thump.stop(now + 0.085);
+        void decodeIfNeeded(ctx);
       }
+
+      // Immediate fallback for the very first click while AudioBuffer decodes
+      const clip = fallbackAudioRef.current
+        ? (fallbackAudioRef.current.cloneNode() as HTMLAudioElement)
+        : new Audio(KATANA_AUDIO_SRC);
+      clip.volume = volume;
+      void clip.play().catch(() => {});
     };
 
     const spawnBurst = (x: number, y: number) => {
@@ -169,6 +148,7 @@ export default function AnimeClickFX() {
 
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     return () => {
+      cancelled = true;
       window.removeEventListener("pointerdown", handlePointerDown);
       if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
         void audioCtxRef.current.close();
