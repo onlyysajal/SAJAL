@@ -439,6 +439,22 @@ a {
   box-shadow: 0 4px 16px rgba(244, 63, 94, 0.28);
 }
 
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.26);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.06);
+  box-shadow: 0 6px 22px rgba(244, 114, 182, 0.42);
+}
+
 .brand-copy {
   display: flex;
   flex-direction: column;

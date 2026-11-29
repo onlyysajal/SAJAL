@@ -52,6 +52,11 @@ export const metadata: Metadata = {
     "Kanpur",
   ],
   authors: [{ name: "Sajal Srivastava" }],
+  icons: {
+    icon: "/images/sp-logo.jpg",
+    shortcut: "/images/sp-logo.jpg",
+    apple: "/images/sp-logo.jpg",
+  },
   verification: {
     google: "uadNFgDe5l0yajfGIDcyHLbmrFAdAzU9G7mhcJnMZ4Y",
   },

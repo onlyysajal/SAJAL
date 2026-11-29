@@ -75,7 +75,13 @@ export default function Navbar() {
       <div className="haori-accent-bar" aria-hidden="true" />
       <div className="container topbar-inner">
         <Link href="/" className="brand" aria-label="Sajal Srivastava Home">
-          <span className="brand-badge" aria-hidden="true">SS</span>
+          <img
+            src="/images/sp-logo.jpg"
+            alt="SP Logo"
+            width={40}
+            height={40}
+            className="brand-logo"
+          />
           <span className="brand-copy">
             <strong>Sajal Srivastava</strong>
             <small>Class 7 · Cyber Code &amp; AI</small>
