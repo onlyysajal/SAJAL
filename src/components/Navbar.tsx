@@ -17,6 +17,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [sfxOn, setSfxOn] = useState(true);
+  const [bgmOn, setBgmOn] = useState(true);
 
   useEffect(() => {
     const saved = localStorage.getItem("sajal-theme");
@@ -26,6 +27,19 @@ export default function Navbar() {
 
     const savedSfx = localStorage.getItem("sajal-sfx");
     setSfxOn(savedSfx !== "off");
+
+    const savedBgm = localStorage.getItem("sajal-bgm");
+    setBgmOn(savedBgm !== "off");
+
+    const onBgmState = (e: Event) => {
+      const detail = (e as CustomEvent<{ enabled?: boolean }>).detail;
+      if (typeof detail?.enabled === "boolean") {
+        setBgmOn(detail.enabled);
+      }
+    };
+
+    window.addEventListener("sajal-bgm-state", onBgmState);
+    return () => window.removeEventListener("sajal-bgm-state", onBgmState);
   }, []);
 
   useEffect(() => {
@@ -43,6 +57,10 @@ export default function Navbar() {
     const next = !sfxOn;
     setSfxOn(next);
     localStorage.setItem("sajal-sfx", next ? "on" : "off");
+  };
+
+  const toggleBgm = () => {
+    window.dispatchEvent(new CustomEvent("sajal-bgm-toggle"));
   };
 
   const isActive = (href: string) => {
@@ -76,6 +94,30 @@ export default function Navbar() {
         </nav>
 
         <div className="topbar-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            data-bgm-toggle="true"
+            onClick={toggleBgm}
+            aria-label={bgmOn ? "Pause background music" : "Play background music"}
+            title={bgmOn ? "Background Music: ON" : "Background Music: OFF"}
+          >
+            {bgmOn ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            )}
+          </button>
+
           <button
             type="button"
             className="icon-btn"

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import AnimeClickFX from "@/components/AnimeClickFX";
+import BackgroundMusic from "@/components/BackgroundMusic";
 import CursorMotion from "@/components/CursorMotion";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -123,6 +124,7 @@ export default function RootLayout({
         <ThreeCanvas />
         <CursorMotion />
         <AnimeClickFX />
+        <BackgroundMusic />
         <div className="app-shell">
           <Navbar />
           <main className="main-content">{children}</main>
