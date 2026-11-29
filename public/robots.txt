@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sajalsrivastava.netlify.app/sitemap.xml
+Sitemap: https://heyysajal.netlify.app/sitemap.xml
