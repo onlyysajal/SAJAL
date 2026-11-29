@@ -32,8 +32,10 @@ export default function Navbar() {
     setBgmOn(savedBgm !== "off");
 
     const onBgmState = (e: Event) => {
-      const detail = (e as CustomEvent<{ enabled?: boolean }>).detail;
-      if (typeof detail?.enabled === "boolean") {
+      const detail = (e as CustomEvent<{ enabled?: boolean; playing?: boolean }>).detail;
+      if (typeof detail?.playing === "boolean") {
+        setBgmOn(detail.playing);
+      } else if (typeof detail?.enabled === "boolean") {
         setBgmOn(detail.enabled);
       }
     };

@@ -8,16 +8,11 @@ export default function AnimeClickFX() {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const katanaBufferRef = useRef<AudioBuffer | null>(null);
   const rawAudioBytesRef = useRef<ArrayBuffer | null>(null);
-  const fallbackAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cancelled = false;
-
-    // Preload raw MP3 bytes & HTMLAudio fallback
-    const preloadAudio = new Audio(KATANA_AUDIO_SRC);
-    preloadAudio.preload = "auto";
-    fallbackAudioRef.current = preloadAudio;
+    let lastTouchTap = 0;
 
     fetch(KATANA_AUDIO_SRC)
       .then((res) => (res.ok ? res.arrayBuffer() : null))
@@ -26,9 +21,7 @@ export default function AnimeClickFX() {
           rawAudioBytesRef.current = buf;
         }
       })
-      .catch(() => {
-        // Fallback HTMLAudioElement will handle playback
-      });
+      .catch(() => {});
 
     const decodeIfNeeded = async (ctx: AudioContext) => {
       if (katanaBufferRef.current || !rawAudioBytesRef.current) return;
@@ -39,14 +32,14 @@ export default function AnimeClickFX() {
           katanaBufferRef.current = decoded;
         }
       } catch {
-        // Ignore decode failure and use HTMLAudio fallback
+        // Fallback HTMLAudioElement handles playback
       }
     };
 
     const playKatanaSlashSound = (isSectionOrInteractive: boolean) => {
       if (localStorage.getItem("sajal-sfx") === "off") return;
 
-      const volume = isSectionOrInteractive ? 0.72 : 0.48;
+      const volume = isSectionOrInteractive ? 0.85 : 0.62;
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -60,10 +53,9 @@ export default function AnimeClickFX() {
           void ctx.resume();
         }
 
-        if (katanaBufferRef.current) {
+        if (katanaBufferRef.current && ctx.state === "running") {
           const source = ctx.createBufferSource();
           source.buffer = katanaBufferRef.current;
-          // Slight natural speed variation so repeated clicks feel organic
           source.playbackRate.value = 0.97 + Math.random() * 0.06;
 
           const gain = ctx.createGain();
@@ -77,10 +69,7 @@ export default function AnimeClickFX() {
         void decodeIfNeeded(ctx);
       }
 
-      // Immediate fallback for the very first click while AudioBuffer decodes
-      const clip = fallbackAudioRef.current
-        ? (fallbackAudioRef.current.cloneNode() as HTMLAudioElement)
-        : new Audio(KATANA_AUDIO_SRC);
+      const clip = new Audio(KATANA_AUDIO_SRC);
       clip.volume = volume;
       void clip.play().catch(() => {});
     };
@@ -137,19 +126,43 @@ export default function AnimeClickFX() {
       return true;
     };
 
-    const handlePointerDown = (e: PointerEvent) => {
-      if (e.target instanceof Element && e.target.closest("[data-sfx-toggle='true']")) {
+    const triggerFX = (target: EventTarget | null, x: number, y: number) => {
+      if (
+        target instanceof Element &&
+        target.closest("[data-sfx-toggle='true'], [data-bgm-toggle='true']")
+      ) {
         return;
       }
-      const hitSection = pulseClickedSection(e.target);
-      spawnBurst(e.clientX, e.clientY);
+      const hitSection = pulseClickedSection(target);
+      spawnBurst(x, y);
       playKatanaSlashSound(hitSection);
     };
 
+    // Mouse gets instant 0ms response on pointerdown; touch unlocks audio reliably on click
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        lastTouchTap = Date.now();
+        return;
+      }
+      triggerFX(e.target, e.clientX, e.clientY);
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      if (Date.now() - lastTouchTap < 700 || e.detail === 0) {
+        triggerFX(
+          e.target,
+          e.clientX || window.innerWidth / 2,
+          e.clientY || window.innerHeight / 2
+        );
+      }
+    };
+
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("click", handleClick, { passive: true });
     return () => {
       cancelled = true;
       window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("click", handleClick);
       if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
         void audioCtxRef.current.close();
       }
