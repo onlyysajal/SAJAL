@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://heyysajal.netlify.app"),
+  metadataBase: new URL("https://sajalsrivastava.netlify.app"),
   title: {
     default: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
     template: "%s | Sajal Srivastava",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://heyysajal.netlify.app/",
+    url: "https://sajalsrivastava.netlify.app/",
     siteName: "Sajal Srivastava",
     title: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
     description:
@@ -83,8 +83,8 @@ const personSchema = {
   "@type": "Person",
   name: "Sajal Srivastava",
   alternateName: "wtf_sajal",
-  url: "https://heyysajal.netlify.app/",
-  image: "https://heyysajal.netlify.app/images/sajal-portrait.jpg",
+  url: "https://sajalsrivastava.netlify.app/",
+  image: "https://sajalsrivastava.netlify.app/images/sajal-portrait.jpg",
   email: "mailto:onlyy.sajal@gmail.com",
   birthDate: "2012-02-14",
   description:
