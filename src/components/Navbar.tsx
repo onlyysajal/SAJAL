@@ -76,10 +76,10 @@ export default function Navbar() {
       <div className="container topbar-inner">
         <Link href="/" className="brand" aria-label="Sajal Srivastava Home">
           <img
-            src="/images/sp-logo.jpg"
+            src="/images/sp-logo.png"
             alt="SP Logo"
-            width={40}
-            height={40}
+            width={44}
+            height={44}
             className="brand-logo"
           />
           <span className="brand-copy">

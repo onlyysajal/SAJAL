@@ -440,13 +440,13 @@ a {
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.26);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

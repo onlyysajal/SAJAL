@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://sajalsrivastava.netlify.app"),
   title: {
-    default: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
+    default: "Sajal Srivastava",
     template: "%s | Sajal Srivastava",
   },
   description:
@@ -53,9 +53,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Sajal Srivastava" }],
   icons: {
-    icon: "/images/sp-logo.jpg",
-    shortcut: "/images/sp-logo.jpg",
-    apple: "/images/sp-logo.jpg",
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/sp-logo.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/icon-192.png",
+    apple: "/icon-192.png",
   },
   verification: {
     google: "uadNFgDe5l0yajfGIDcyHLbmrFAdAzU9G7mhcJnMZ4Y",
@@ -64,14 +67,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://sajalsrivastava.netlify.app/",
     siteName: "Sajal Srivastava",
-    title: "Sajal Srivastava — Class 7 Student & Aspiring Software Engineer",
+    title: "Sajal Srivastava",
     description:
       "Anime-cyber 3D Three.js & Next.js portfolio with falling sakura petals, Day/Night anime skies, and interactive cursor effects.",
     images: ["/images/sajal-portrait.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sajal Srivastava — Aspiring Software Engineer & Creator",
+    title: "Sajal Srivastava",
     description:
       "Class 7 student learning AI, websites, and programming (@wtf_sajal).",
     images: ["/images/sajal-portrait.jpg"],
