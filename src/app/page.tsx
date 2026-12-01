@@ -1,9 +1,46 @@
 import Link from "next/link";
 import CopyEmailButton from "@/components/CopyEmailButton";
 
+const FAQ_ITEMS = [
+  {
+    q: "Who is Sajal Srivastava?",
+    a: "Sajal Srivastava (born 14 February 2012) is a Class 7 student from Kanpur, Uttar Pradesh, India, who is learning programming, Artificial Intelligence, and web development to become a Software Engineer.",
+  },
+  {
+    q: "What technologies is Sajal Srivastava learning?",
+    a: "Sajal is practicing HTML5, CSS3, JavaScript, TypeScript, Next.js, Three.js 3D graphics, Git & GitHub, and Artificial Intelligence fundamentals.",
+  },
+  {
+    q: "What is Sajal Srivastava's goal?",
+    a: "His goal is to pursue the Software Engineering and Artificial Intelligence domain, building fast, interactive, and well-designed web applications.",
+  },
+  {
+    q: "How can I contact or follow Sajal Srivastava?",
+    a: "You can reach Sajal via email at onlyy.sajal@gmail.com, inspect his code on GitHub (github.com/onlyysajal), or follow him on Instagram (@wtf_sajal).",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       <section className="hero-section">
         <div className="container hero-grid">
           <div>
@@ -17,19 +54,19 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-subtitle">
-              Aspiring Software Engineer · Learning AI, Web Dev &amp; 3D UI
+              Class 7 Student · Aspiring Software Engineer · Learning AI &amp; Web Dev
             </p>
 
             <p className="lead-copy">
-              I&apos;m a 14-year-old Class 7 student forging my path into Software
-              Engineering — learning Artificial Intelligence, Next.js, Three.js, and
-              modern programming while bringing anime-inspired visual craft from{" "}
-              <strong>@wtf_sajal</strong>.
+              I&apos;m <strong>Sajal Srivastava</strong>, a 14-year-old Class 7 student from
+              Kanpur, Uttar Pradesh, India, building my foundation in Software
+              Engineering — learning Artificial Intelligence, Next.js, Three.js 3D web
+              graphics, and modern programming.
             </p>
 
             <div className="hero-actions">
               <Link href="/projects/" className="btn btn-primary">
-                Enter Projects Lab
+                Explore Projects
               </Link>
               <Link href="/about/" className="btn btn-tonal">
                 About My Journey
@@ -42,7 +79,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <aside className="glass-card card-interactive profile-card" aria-label="Developer and creator profile">
+          <aside className="glass-card card-interactive profile-card" aria-label="Developer profile summary">
             <div className="profile-head">
               <div className="avatar-portrait">
                 <img
@@ -54,7 +91,7 @@ export default function HomePage() {
               </div>
               <div>
                 <h2>Sajal Srivastava</h2>
-                <p className="profile-handle">@wtf_sajal · onlyysajal</p>
+                <p className="profile-handle">onlyysajal · @wtf_sajal</p>
               </div>
             </div>
 
@@ -96,10 +133,10 @@ export default function HomePage() {
             </dl>
 
             <div className="tag-row">
-              <span className="tag">Three.js Sakura</span>
-              <span className="tag tag-crimson">Cyber Katana FX</span>
+              <span className="tag">Next.js</span>
+              <span className="tag tag-crimson">Three.js</span>
               <span className="tag tag-green">AI Learner</span>
-              <span className="tag tag-amber">Next.js</span>
+              <span className="tag tag-amber">Software Engineering</span>
             </div>
           </aside>
         </div>
@@ -120,7 +157,7 @@ export default function HomePage() {
               <span className="tag">Form 01 · About</span>
               <h3 style={{ marginTop: "0.85rem" }}>Student &amp; Story</h3>
               <p className="muted-text">
-                Class 7 student from Kanpur blending software curiosity with creative aesthetics.
+                Class 7 student from Kanpur focused on Software Engineering, AI, and creative web design.
               </p>
               <span className="card-link-arrow">Read About Me &rarr;</span>
             </Link>
@@ -147,10 +184,31 @@ export default function HomePage() {
               <span className="tag tag-amber">Form 04 · Contact</span>
               <h3 style={{ marginTop: "0.85rem" }}>Connect</h3>
               <p className="muted-text">
-                Reach out via email, Instagram (@wtf_sajal), or GitHub for tech &amp; creative chats.
+                Reach out via email, GitHub, or Instagram (@wtf_sajal) for tech &amp; project chats.
               </p>
               <span className="card-link-arrow">Get in Touch &rarr;</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section" style={{ paddingTop: "1rem" }}>
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Quick Facts // About Sajal Srivastava</p>
+            <h2>Frequently Asked Questions</h2>
+            <p className="muted-text">
+              Clear summary of who I am, what I am learning, and how to connect with me.
+            </p>
+          </div>
+
+          <div className="grid-2">
+            {FAQ_ITEMS.map((item) => (
+              <article key={item.q} className="glass-card card-pad">
+                <h3>{item.q}</h3>
+                <p className="muted-text">{item.a}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -4,7 +4,10 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Sajal Srivastava — Class 7 student from Kanpur, India aspiring to become a Software Engineer while learning AI, web development, and design.",
+    "About Sajal Srivastava — Class 7 student from Kanpur, India aspiring to become a Software Engineer while learning Artificial Intelligence, Next.js, Three.js, and programming.",
+  alternates: {
+    canonical: "https://sajalsrivastava.netlify.app/about/",
+  },
 };
 
 export default function AboutPage() {
@@ -59,17 +62,16 @@ export default function AboutPage() {
           </article>
 
           <article className="glass-card card-interactive card-pad">
-            <span className="tag tag-crimson">Aesthetic Eye</span>
-            <h2 style={{ marginTop: "0.8rem" }}>My Creative Side</h2>
+            <span className="tag tag-crimson">UI &amp; Creative Craft</span>
+            <h2 style={{ marginTop: "0.8rem" }}>Interactive Design Eye</h2>
             <p className="muted-text">
-              Outside of programming, I enjoy visual storytelling as an aesthetic social
-              influencer (<strong>@wtf_sajal</strong>) and exploring fashion design
-              concepts. Just like anime world-building, color, contrast, and mood shape
-              great software interfaces.
+              Alongside programming, I love crafting clean visual interfaces inspired by
+              modern web design and anime atmospheres. Color harmony, responsive layout,
+              and sound/motion polish make software feel alive.
             </p>
             <ul className="clean-list">
-              <li>Aesthetic content creation &amp; visual mood curation</li>
-              <li>Fashion styling &amp; creative composition sense</li>
+              <li>Responsive multi-device UI &amp; Day/Night theme design</li>
+              <li>3D WebGL visual scenes &amp; interactive motion effects</li>
               <li>Blending anime-inspired atmosphere with clean UX</li>
             </ul>
           </article>

@@ -32,26 +32,47 @@ export const viewport: Viewport = {
   themeColor: "#050816",
 };
 
+const SITE_URL = "https://sajalsrivastava.netlify.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sajalsrivastava.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Sajal Srivastava",
     template: "%s | Sajal Srivastava",
   },
   description:
-    "Demon Slayer inspired anime-cyber 3D portfolio of Sajal Srivastava — Class 7 student from Kanpur, India pursuing Software Engineering, AI, Web Development & Programming (@wtf_sajal).",
+    "Official portfolio of Sajal Srivastava — Class 7 student from Kanpur, India pursuing Software Engineering, Artificial Intelligence (AI), Next.js, Three.js, and Web Development.",
   keywords: [
     "Sajal Srivastava",
-    "Class 7 Student",
-    "Aspiring Software Engineer",
-    "AI Learner",
-    "Three.js Portfolio",
-    "Next.js Portfolio",
-    "Demon Slayer Theme Portfolio",
-    "wtf_sajal",
-    "Kanpur",
+    "Sajal Srivastava Kanpur",
+    "Sajal Srivastava Portfolio",
+    "Sajal Srivastava Software Engineer",
+    "onlyysajal",
+    "Class 7 Student Developer",
+    "Aspiring Software Engineer India",
+    "AI Learner India",
+    "Next.js Three.js Portfolio",
+    "Web Developer Kanpur",
   ],
-  authors: [{ name: "Sajal Srivastava" }],
+  authors: [{ name: "Sajal Srivastava", url: SITE_URL }],
+  creator: "Sajal Srivastava",
+  publisher: "Sajal Srivastava",
+  category: "Technology",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -64,52 +85,113 @@ export const metadata: Metadata = {
     google: "uadNFgDe5l0yajfGIDcyHLbmrFAdAzU9G7mhcJnMZ4Y",
   },
   openGraph: {
-    type: "website",
-    url: "https://sajalsrivastava.netlify.app/",
+    type: "profile",
+    firstName: "Sajal",
+    lastName: "Srivastava",
+    username: "onlyysajal",
+    url: `${SITE_URL}/`,
     siteName: "Sajal Srivastava",
+    locale: "en_IN",
     title: "Sajal Srivastava",
     description:
-      "Anime-cyber 3D Three.js & Next.js portfolio with falling sakura petals, Day/Night anime skies, and interactive cursor effects.",
-    images: ["/images/sajal-portrait.jpg"],
+      "Class 7 student from Kanpur, India learning Artificial Intelligence, Next.js, Three.js, and Software Engineering.",
+    images: [
+      {
+        url: "/images/sajal-portrait.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "Sajal Srivastava portrait",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sajal Srivastava",
     description:
-      "Class 7 student learning AI, websites, and programming (@wtf_sajal).",
+      "Class 7 student from Kanpur, India pursuing Software Engineering, AI, and Web Development.",
     images: ["/images/sajal-portrait.jpg"],
   },
 };
 
-const personSchema = {
+const structuredDataGraph = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Sajal Srivastava",
-  alternateName: "wtf_sajal",
-  url: "https://sajalsrivastava.netlify.app/",
-  image: "https://sajalsrivastava.netlify.app/images/sajal-portrait.jpg",
-  email: "mailto:onlyy.sajal@gmail.com",
-  birthDate: "2012-02-14",
-  description:
-    "Class 7 student from Kanpur, Uttar Pradesh, India pursuing Software Engineering, learning AI, web development, and programming.",
-  knowsAbout: [
-    "Software Engineering",
-    "Artificial Intelligence",
-    "Web Development",
-    "Next.js",
-    "Three.js",
-    "Fashion Design",
-    "Social Media Aesthetics",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kanpur",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://instagram.com/wtf_sajal",
-    "https://github.com/onlyysajal",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Sajal Srivastava",
+      givenName: "Sajal",
+      familyName: "Srivastava",
+      alternateName: ["onlyysajal", "SP", "@wtf_sajal"],
+      url: `${SITE_URL}/`,
+      mainEntityOfPage: `${SITE_URL}/`,
+      image: `${SITE_URL}/images/sajal-portrait.jpg`,
+      email: "mailto:onlyy.sajal@gmail.com",
+      birthDate: "2012-02-14",
+      nationality: {
+        "@type": "Country",
+        name: "India",
+      },
+      jobTitle: "Student & Aspiring Software Engineer",
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Student & Aspiring Software Engineer",
+        occupationalCategory: "Software Development",
+        skills:
+          "HTML5, CSS3, JavaScript, TypeScript, Next.js, Three.js, Artificial Intelligence, Git, GitHub",
+      },
+      description:
+        "Sajal Srivastava is a 14-year-old Class 7 student from Kanpur, Uttar Pradesh, India, who is learning Artificial Intelligence, web development, Next.js, Three.js, and programming to pursue Software Engineering.",
+      knowsAbout: [
+        "Software Engineering",
+        "Artificial Intelligence",
+        "Web Development",
+        "Next.js",
+        "Three.js",
+        "TypeScript",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "UI/UX Design",
+        "Git and GitHub",
+      ],
+      homeLocation: {
+        "@type": "Place",
+        name: "Kanpur, Uttar Pradesh, India",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kanpur",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://github.com/onlyysajal",
+        "https://github.com/onlyysajal/SAJAL",
+        "https://instagram.com/wtf_sajal",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Sajal Srivastava",
+      description:
+        "Personal software engineering & AI learning portfolio of Sajal Srivastava from Kanpur, India.",
+      inLanguage: "en-IN",
+      author: { "@id": `${SITE_URL}/#person` },
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: "Sajal Srivastava — Official Portfolio",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+      dateCreated: "2026-11-27",
+      dateModified: "2026-12-01",
+    },
   ],
 };
 
@@ -127,7 +209,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataGraph) }}
         />
         <ThreeCanvas />
         <CursorMotion />

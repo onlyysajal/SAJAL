@@ -5,7 +5,10 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Sajal Srivastava — email onlyy.sajal@gmail.com, Instagram @wtf_sajal, or GitHub @onlyysajal.",
+    "Contact Sajal Srivastava — Class 7 student & aspiring Software Engineer from Kanpur, India. Email onlyy.sajal@gmail.com, GitHub @onlyysajal, or Instagram @wtf_sajal.",
+  alternates: {
+    canonical: "https://sajalsrivastava.netlify.app/contact/",
+  },
 };
 
 export default function ContactPage() {

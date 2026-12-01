@@ -4,7 +4,10 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects and learning experiments by Sajal Srivastava — Demon Slayer inspired Three.js & Next.js portfolio, GitHub repo, and upcoming AI coding lab.",
+    "Software engineering and AI learning projects by Sajal Srivastava — Three.js & Next.js 3D portfolio, GitHub repository (onlyysajal/SAJAL), and upcoming AI experiments.",
+  alternates: {
+    canonical: "https://sajalsrivastava.netlify.app/projects/",
+  },
 };
 
 export default function ProjectsPage() {

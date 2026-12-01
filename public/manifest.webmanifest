@@ -1,0 +1,21 @@
+{
+  "name": "Sajal Srivastava",
+  "short_name": "Sajal",
+  "description": "Portfolio of Sajal Srivastava — Class 7 student pursuing Software Engineering, AI, and Web Development.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/sp-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

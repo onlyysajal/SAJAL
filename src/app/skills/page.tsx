@@ -4,7 +4,10 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Skills & Learning",
   description:
-    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, AI, programming fundamentals, and anime-cyber UI design.",
+    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, TypeScript, Artificial Intelligence, Git, and anime-cyber UI design.",
+  alternates: {
+    canonical: "https://sajalsrivastava.netlify.app/skills/",
+  },
 };
 
 const SKILL_GROUPS = [
@@ -44,21 +47,21 @@ const SKILL_GROUPS = [
     items: [
       "Git Version Control & GitHub",
       "Cloud Deployment (Netlify)",
-      "SEO, Sitemaps & Google Search Console",
+      "SEO, AEO, GEO & Google Search Console",
       "Debugging & Responsive Testing",
     ],
   },
   {
     badge: "Creative Edge",
     badgeClass: "tag tag-amber",
-    title: "Anime Aesthetics & Design",
+    title: "UI/UX & Visual Aesthetics",
     description:
-      "Bringing my aesthetic social influencer (@wtf_sajal) and fashion design perspective into expressive digital UI.",
+      "Designing clean, expressive anime-cyber digital interfaces with balanced typography, sound, and motion.",
     items: [
       "Anime-Cyber Visual Direction",
       "Day & Night Atmospheric Theming",
-      "Fashion Styling & Color Harmony",
-      "Social Storytelling (@wtf_sajal)",
+      "Color Systems & Typography Hierarchy",
+      "Interactive Motion & Web Audio UX",
     ],
   },
 ];

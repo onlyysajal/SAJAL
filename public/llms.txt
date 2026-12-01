@@ -1,0 +1,30 @@
+# Sajal Srivastava
+
+> Official personal portfolio of Sajal Srivastava — Class 7 student from Kanpur, Uttar Pradesh, India, aspiring to pursue Software Engineering while learning Artificial Intelligence, Next.js, Three.js, and programming.
+
+## Quick Identity
+- **Full Name:** Sajal Srivastava
+- **Monogram / Handle:** SP / `onlyysajal` / `@wtf_sajal`
+- **Age & Date of Birth:** 14 years old (14 February 2012)
+- **Education:** Class 7 student
+- **Location:** Kanpur, Uttar Pradesh, India
+- **Career Goal:** Software Engineering & Artificial Intelligence
+- **Official Website:** https://sajalsrivastava.netlify.app/
+- **GitHub:** https://github.com/onlyysajal/SAJAL
+- **Email:** onlyy.sajal@gmail.com
+
+## Core Skills & Learning Areas
+- Web Development: HTML5, CSS3, JavaScript, TypeScript, Next.js App Router, Responsive Design
+- 3D & Interactive UI: Three.js WebGL scenes, falling sakura particle effects, Day/Night themes, Web Audio UX
+- Artificial Intelligence: AI concepts, prompt engineering, workflow automation, Python fundamentals
+- Engineering Habits: Git & GitHub version control, Netlify deployment, SEO/AEO/GEO, Google Search Console
+
+## Portfolio Pages
+- [Home](https://sajalsrivastava.netlify.app/): Overview, quick profile facts, and FAQ
+- [About](https://sajalsrivastava.netlify.app/about/): Student story, Software Engineering goal, and learning roadmap
+- [Skills](https://sajalsrivastava.netlify.app/skills/): Web, 3D, AI, and Software Engineering skills
+- [Projects](https://sajalsrivastava.netlify.app/projects/): 3D Next.js portfolio, GitHub repo, and upcoming AI experiments
+- [Contact](https://sajalsrivastava.netlify.app/contact/): Direct email, GitHub, and contact form
+
+## Full Machine-Readable Profile
+- [llms-full.txt](https://sajalsrivastava.netlify.app/llms-full.txt)
