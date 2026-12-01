@@ -1,28 +1,36 @@
-# Sajal Srivastava — 3D Portfolio (Next.js + Three.js)
+# Sajal Srivastava — Portfolio Website
 
-Official multipage personal portfolio for **Sajal Srivastava** — Class 7 student from Kanpur, Uttar Pradesh, India, aspiring Software Engineer learning AI, web development, and programming, alongside creative visual storytelling (`@wtf_sajal`).
+Official personal portfolio of **Sajal Srivastava** (`onlyysajal` / `SP`), a 14-year-old Class 7 student from **Kanpur, Uttar Pradesh, India**, pursuing **Software Engineering**, **Artificial Intelligence (AI)**, and **modern Web Development**.
+
+🌐 **Live Website:** [https://sajalsrivastava.netlify.app/](https://sajalsrivastava.netlify.app/)
+
+## About Sajal Srivastava
+- **Name:** Sajal Srivastava
+- **Aliases / Handles:** `onlyysajal`, `SP`, `@wtf_sajal`
+- **Location:** Kanpur, Uttar Pradesh, India
+- **Focus Areas:** Software Engineering, Artificial Intelligence, Next.js, Three.js, TypeScript, Web Development, UI/UX & Visual Aesthetics
+- **Email:** [onlyy.sajal@gmail.com](mailto:onlyy.sajal@gmail.com)
+- **GitHub:** [https://github.com/onlyysajal](https://github.com/onlyysajal)
+
+## Portfolio Pages
+- **Home:** [https://sajalsrivastava.netlify.app/](https://sajalsrivastava.netlify.app/)
+- **About:** [https://sajalsrivastava.netlify.app/about](https://sajalsrivastava.netlify.app/about)
+- **Skills:** [https://sajalsrivastava.netlify.app/skills](https://sajalsrivastava.netlify.app/skills)
+- **Projects:** [https://sajalsrivastava.netlify.app/projects](https://sajalsrivastava.netlify.app/projects)
+- **Contact:** [https://sajalsrivastava.netlify.app/contact](https://sajalsrivastava.netlify.app/contact)
+- **AI Profile (`llms.txt`):** [https://sajalsrivastava.netlify.app/llms.txt](https://sajalsrivastava.netlify.app/llms.txt)
 
 ## Tech Stack
-- **Next.js 14 (App Router, Static Export)**
+- **Next.js 14** (App Router, Static Export) & **TypeScript**
 - **Three.js** (Interactive 3D WebGL geometry & particle scene with cursor parallax)
-- **Custom Cursor Motion Animation** (Spring-lerped cursor ring, dot, and spotlight)
+- **Custom Cursor Motion** (Spring-lerped cursor ring, dot, and spotlight)
+- **SEO, AEO & GEO** (`Person`, `WebSite`, `ProfilePage`, and `FAQPage` JSON-LD schemas, canonical URLs, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`)
 - **Responsive Multi-Device UI** (Mobile, Tablet, Desktop, Light/Dark themes)
 
-## Pages
-- `/` — Home & 3D Interactive Overview
-- `/about` — Student Story, Identity & Future Software Engineering Roadmap
-- `/skills` — Programming, Web Dev, AI & Design Learning Stack
-- `/projects` — Portfolio Builds & Learning Lab
-- `/contact` — Direct Channels & Quick Message Composer
-
-## Local Development
+## Local Development & Build
 ```bash
 npm install
 npm run dev
-```
-
-## Production Static Build
-```bash
 npm run build
 ```
-Outputs static files to `out/` (configured for Netlify via `netlify.toml`).
+Outputs static files to `out/` (deployed on Netlify via `netlify.toml`).
