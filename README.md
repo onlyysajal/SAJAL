@@ -2,7 +2,7 @@
 
 Official personal portfolio of **Sajal Srivastava** (`onlyysajal` / `SP`), a 14-year-old Class 7 student from **Kanpur, Uttar Pradesh, India**, pursuing **Software Engineering**, **Artificial Intelligence (AI)**, and **modern Web Development**.
 
-🌐 **Live Website:** [https://sajalsrivastava.netlify.app/](https://sajalsrivastava.netlify.app/)
+🌐 **Live Website:** [https://sajalsrivastava.is-a.dev/](https://sajalsrivastava.is-a.dev/)
 
 ## About Sajal Srivastava
 - **Name:** Sajal Srivastava
@@ -13,12 +13,12 @@ Official personal portfolio of **Sajal Srivastava** (`onlyysajal` / `SP`), a 14-
 - **GitHub:** [https://github.com/onlyysajal](https://github.com/onlyysajal)
 
 ## Portfolio Pages
-- **Home:** [https://sajalsrivastava.netlify.app/](https://sajalsrivastava.netlify.app/)
-- **About:** [https://sajalsrivastava.netlify.app/about](https://sajalsrivastava.netlify.app/about)
-- **Skills:** [https://sajalsrivastava.netlify.app/skills](https://sajalsrivastava.netlify.app/skills)
-- **Projects:** [https://sajalsrivastava.netlify.app/projects](https://sajalsrivastava.netlify.app/projects)
-- **Contact:** [https://sajalsrivastava.netlify.app/contact](https://sajalsrivastava.netlify.app/contact)
-- **AI Profile (`llms.txt`):** [https://sajalsrivastava.netlify.app/llms.txt](https://sajalsrivastava.netlify.app/llms.txt)
+- **Home:** [https://sajalsrivastava.is-a.dev/](https://sajalsrivastava.is-a.dev/)
+- **About:** [https://sajalsrivastava.is-a.dev/about/](https://sajalsrivastava.is-a.dev/about/)
+- **Skills:** [https://sajalsrivastava.is-a.dev/skills/](https://sajalsrivastava.is-a.dev/skills/)
+- **Projects:** [https://sajalsrivastava.is-a.dev/projects/](https://sajalsrivastava.is-a.dev/projects/)
+- **Contact:** [https://sajalsrivastava.is-a.dev/contact/](https://sajalsrivastava.is-a.dev/contact/)
+- **AI Profile (`llms.txt`):** [https://sajalsrivastava.is-a.dev/llms.txt](https://sajalsrivastava.is-a.dev/llms.txt)
 
 ## Tech Stack
 - **Next.js 14** (App Router, Static Export) & **TypeScript**
@@ -33,4 +33,4 @@ npm install
 npm run dev
 npm run build
 ```
-Outputs static files to `out/` (deployed on Netlify via `netlify.toml`).
+Outputs static files to `out/` (configured for Netlify via `netlify.toml`).

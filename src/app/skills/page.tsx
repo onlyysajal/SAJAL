@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, TypeScript, Artificial Intelligence, Git, and anime-cyber UI design.",
   alternates: {
-    canonical: "https://sajalsrivastava.netlify.app/skills/",
+    canonical: "https://sajalsrivastava.is-a.dev/skills/",
   },
 };
 

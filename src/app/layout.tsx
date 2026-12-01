@@ -32,7 +32,7 @@ export const viewport: Viewport = {
   themeColor: "#050816",
 };
 
-const SITE_URL = "https://sajalsrivastava.netlify.app";
+const SITE_URL = "https://sajalsrivastava.is-a.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -9,7 +9,7 @@
 - **Education:** Class 7 student
 - **Location:** Kanpur, Uttar Pradesh, India
 - **Career Goal:** Software Engineering & Artificial Intelligence
-- **Official Website:** https://sajalsrivastava.netlify.app/
+- **Official Website:** https://sajalsrivastava.is-a.dev/
 - **GitHub:** https://github.com/onlyysajal/SAJAL
 - **Email:** onlyy.sajal@gmail.com
 
@@ -20,11 +20,11 @@
 - Engineering Habits: Git & GitHub version control, Netlify deployment, SEO/AEO/GEO, Google Search Console
 
 ## Portfolio Pages
-- [Home](https://sajalsrivastava.netlify.app/): Overview, quick profile facts, and FAQ
-- [About](https://sajalsrivastava.netlify.app/about/): Student story, Software Engineering goal, and learning roadmap
-- [Skills](https://sajalsrivastava.netlify.app/skills/): Web, 3D, AI, and Software Engineering skills
-- [Projects](https://sajalsrivastava.netlify.app/projects/): 3D Next.js portfolio, GitHub repo, and upcoming AI experiments
-- [Contact](https://sajalsrivastava.netlify.app/contact/): Direct email, GitHub, and contact form
+- [Home](https://sajalsrivastava.is-a.dev/): Overview, quick profile facts, and FAQ
+- [About](https://sajalsrivastava.is-a.dev/about/): Student story, Software Engineering goal, and learning roadmap
+- [Skills](https://sajalsrivastava.is-a.dev/skills/): Web, 3D, AI, and Software Engineering skills
+- [Projects](https://sajalsrivastava.is-a.dev/projects/): 3D Next.js portfolio, GitHub repo, and upcoming AI experiments
+- [Contact](https://sajalsrivastava.is-a.dev/contact/): Direct email, GitHub, and contact form
 
 ## Full Machine-Readable Profile
-- [llms-full.txt](https://sajalsrivastava.netlify.app/llms-full.txt)
+- [llms-full.txt](https://sajalsrivastava.is-a.dev/llms-full.txt)

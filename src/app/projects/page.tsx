@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Software engineering and AI learning projects by Sajal Srivastava — Three.js & Next.js 3D portfolio, GitHub repository (onlyysajal/SAJAL), and upcoming AI experiments.",
   alternates: {
-    canonical: "https://sajalsrivastava.netlify.app/projects/",
+    canonical: "https://sajalsrivastava.is-a.dev/projects/",
   },
 };
 

@@ -16,4 +16,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://sajalsrivastava.netlify.app/sitemap.xml
+Sitemap: https://sajalsrivastava.is-a.dev/sitemap.xml

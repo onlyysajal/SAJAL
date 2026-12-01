@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "About Sajal Srivastava — Class 7 student from Kanpur, India aspiring to become a Software Engineer while learning Artificial Intelligence, Next.js, Three.js, and programming.",
   alternates: {
-    canonical: "https://sajalsrivastava.netlify.app/about/",
+    canonical: "https://sajalsrivastava.is-a.dev/about/",
   },
 };
 

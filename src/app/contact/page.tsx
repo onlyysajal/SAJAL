@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Contact Sajal Srivastava — Class 7 student & aspiring Software Engineer from Kanpur, India. Email onlyy.sajal@gmail.com, GitHub @onlyysajal, or Instagram @wtf_sajal.",
   alternates: {
-    canonical: "https://sajalsrivastava.netlify.app/contact/",
+    canonical: "https://sajalsrivastava.is-a.dev/contact/",
   },
 };
 

@@ -4,7 +4,7 @@
 Sajal Srivastava (born 14 February 2012) is a 14-year-old Class 7 student based in Kanpur, Uttar Pradesh, India. He is an aspiring Software Engineer actively learning Artificial Intelligence (AI), full-stack web development, Three.js 3D graphics, Next.js, TypeScript, and modern programming.
 
 ## Verified Profiles & Contact
-- Website: https://sajalsrivastava.netlify.app/
+- Website: https://sajalsrivastava.is-a.dev/
 - GitHub Account: https://github.com/onlyysajal
 - Portfolio Source Repository: https://github.com/onlyysajal/SAJAL
 - Instagram: https://instagram.com/wtf_sajal
@@ -19,6 +19,6 @@ Sajal Srivastava is a Class 7 student from Kanpur, Uttar Pradesh, India, born on
 He aims to pursue the Software Engineering and Artificial Intelligence domain in the future, starting early by building and deploying real web applications.
 
 ### What has Sajal Srivastava built?
-1. **3D Anime-Cyber Portfolio (Next.js + Three.js):** A multi-page responsive portfolio at https://sajalsrivastava.netlify.app/ featuring Three.js falling sakura petals, Day/Night anime skies, custom cursor motion, katana-slash click audio, background music loop, and structured SEO/AEO/GEO metadata.
+1. **3D Anime-Cyber Portfolio (Next.js + Three.js):** A multi-page responsive portfolio at https://sajalsrivastava.is-a.dev/ featuring Three.js falling sakura petals, Day/Night anime skies, custom cursor motion, katana-slash click audio, background music loop, and structured SEO/AEO/GEO metadata.
 2. **Google-Style Personal Website (v1.0):** His initial static HTML/CSS/JS portfolio deployed on Netlify and verified with Google Search Console.
 3. **Open-Source Repository (`onlyysajal/SAJAL`):** Maintained on GitHub to practice real Git workflows and continuous deployment.
