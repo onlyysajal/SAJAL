@@ -13,78 +13,70 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">Form 04 // Contact</p>
-          <h1 className="page-title">
-            Let&apos;s <span className="gradient-text">Connect</span>
-          </h1>
-          <p className="lead-copy">
-            Want to talk about coding, AI, web development, anime UI, or creative
-            collaborations? Reach out through any channel below.
+    <section className="page-section">
+      <div className="container">
+        <div className="page-hero" data-reveal>
+          <p className="eyebrow-mono">[/ CONTACT // KANPUR, INDIA /]</p>
+          <h1 className="page-display-title">Let&apos;s Connect &amp; Share Ideas.</h1>
+          <p className="page-lead">
+            Reach out about coding, Three.js experiments, Artificial Intelligence learning, or
+            web projects directly via email or GitHub.
           </p>
         </div>
-      </section>
 
-      <section className="page-section" style={{ paddingTop: "1rem" }}>
-        <div className="container contact-grid">
-          <div className="glass-card card-pad">
-            <h2>Direct Channels</h2>
-            <p className="muted-text">
-              Based in Kanpur, Uttar Pradesh, India — active online across GitHub,
-              Instagram, and email.
-            </p>
+        <div className="contact-split">
+          <div className="contact-channels-stack" data-reveal>
+            <article className="pillar-card pillar-card--featured">
+              <span className="pillar-tag">[01] DIRECT CHANNELS</span>
+              <h2>Where To Find Me</h2>
 
-            <div className="channel-stack">
-              <div className="channel-card">
-                <div>
-                  <strong>Email</strong>
-                  <span>
-                    <a href="mailto:onlyy.sajal@gmail.com">onlyy.sajal@gmail.com</a>
-                  </span>
-                </div>
-                <CopyEmailButton className="btn btn-outline btn-sm" label="Copy" />
+              <div className="channel-list">
+                <a href="mailto:onlyy.sajal@gmail.com" className="channel-row">
+                  <div>
+                    <small>PRIMARY EMAIL</small>
+                    <strong>onlyy.sajal@gmail.com</strong>
+                  </div>
+                  <span className="inline-emerald-link">Email ↗</span>
+                </a>
+
+                <a
+                  href="https://github.com/onlyysajal/SAJAL"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="channel-row"
+                >
+                  <div>
+                    <small>GITHUB</small>
+                    <strong>github.com/onlyysajal</strong>
+                  </div>
+                  <span className="inline-emerald-link">Inspect ↗</span>
+                </a>
+
+                <a
+                  href="https://instagram.com/wtf_sajal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="channel-row"
+                >
+                  <div>
+                    <small>INSTAGRAM</small>
+                    <strong>@wtf_sajal</strong>
+                  </div>
+                  <span className="inline-emerald-link">Profile ↗</span>
+                </a>
               </div>
 
-              <a
-                className="channel-card"
-                href="https://github.com/onlyysajal/SAJAL"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div>
-                  <strong>GitHub</strong>
-                  <span>github.com/onlyysajal/SAJAL</span>
-                </div>
-                <span>&rarr;</span>
-              </a>
-
-              <a
-                className="channel-card"
-                href="https://instagram.com/wtf_sajal"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div>
-                  <strong>Instagram</strong>
-                  <span>instagram.com/wtf_sajal</span>
-                </div>
-                <span>&rarr;</span>
-              </a>
-
-              <div className="channel-card">
-                <div>
-                  <strong>Location</strong>
-                  <span>Kanpur, Uttar Pradesh, India</span>
-                </div>
+              <div style={{ marginTop: "1.2rem" }}>
+                <CopyEmailButton />
               </div>
-            </div>
+            </article>
           </div>
 
-          <ContactForm />
+          <div data-reveal style={{ transitionDelay: "90ms" }}>
+            <ContactForm />
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Skills & Learning",
   description:
-    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, TypeScript, Artificial Intelligence, Git, and anime-cyber UI design.",
+    "Technologies and skills Sajal Srivastava is learning in Class 7 — Next.js, Three.js, TypeScript, Artificial Intelligence, Git, and modern Web UI engineering.",
   alternates: {
     canonical: "https://sajalsrivastava.is-a.dev/skills/",
   },
@@ -12,103 +12,102 @@ export const metadata: Metadata = {
 
 const SKILL_GROUPS = [
   {
-    badge: "Actively Learning",
-    badgeClass: "tag",
-    title: "Web & 3D Development",
-    description:
-      "Creating responsive, multi-page websites and interactive Three.js 3D scenes across phones, tablets, and desktops.",
-    items: [
-      "HTML5 & Semantic Structure",
-      "Modern CSS3, Glassmorphism & Cyber Animations",
-      "JavaScript & TypeScript Fundamentals",
-      "Next.js App Router (Static Export)",
-      "Three.js 3D WebGL & Falling Sakura Physics",
+    code: "01",
+    badge: "ACTIVELY LEARNING",
+    title: "Web Development & 3D Graphics",
+    description: "Building interactive web pages and responsive layouts with real WebGL depth.",
+    skills: [
+      "Next.js (App Router)",
+      "React & TypeScript",
+      "Three.js 3D Scenes",
+      "HTML5 & Modern CSS3",
+      "Responsive Mobile Design",
     ],
   },
   {
-    badge: "Exploring",
-    badgeClass: "tag tag-green",
-    title: "Artificial Intelligence",
-    description:
-      "Studying how AI works, experimenting with AI coding workflows, and preparing to build intelligent web tools.",
-    items: [
-      "AI Concepts & Prompt Engineering",
-      "Workflow & Learning Automation",
-      "Python & Logic Foundations",
-      "Creative Problem Solving",
+    code: "02",
+    badge: "FUTURE DOMAIN",
+    title: "Artificial Intelligence & Coding",
+    description: "Exploring how AI systems reason, automate developer tasks, and scale.",
+    skills: [
+      "AI Concepts & Prompting",
+      "Python Basics",
+      "Problem Solving Logic",
+      "Automation Workflows",
+    ],
+    featured: true,
+  },
+  {
+    code: "03",
+    badge: "CREATIVE EYE",
+    title: "UI/UX, Search & Visual Craft",
+    description: "Combining crisp typography, dark mode aesthetics, and search-engine visibility.",
+    skills: [
+      "UI Layout & Dark Mode Systems",
+      "Motion & Transition Choreography",
+      "SEO, AEO & GEO Optimization",
+      "Schema.org & Google Search Console",
     ],
   },
   {
-    badge: "Core Discipline",
-    badgeClass: "tag tag-crimson",
-    title: "Software Engineering Basics",
-    description:
-      "Building real-world engineering habits early while studying in Class 7.",
-    items: [
-      "Git Version Control & GitHub",
-      "Cloud Deployment (Netlify)",
-      "SEO, AEO, GEO & Google Search Console",
-      "Debugging & Responsive Testing",
-    ],
-  },
-  {
-    badge: "Creative Edge",
-    badgeClass: "tag tag-amber",
-    title: "UI/UX & Visual Aesthetics",
-    description:
-      "Designing clean, expressive anime-cyber digital interfaces with balanced typography, sound, and motion.",
-    items: [
-      "Anime-Cyber Visual Direction",
-      "Day & Night Atmospheric Theming",
-      "Color Systems & Typography Hierarchy",
-      "Interactive Motion & Web Audio UX",
+    code: "04",
+    badge: "TOOLING",
+    title: "Developer Environment & Shipping",
+    description: "Shipping real sites locally and deploying continuously via Git workflows.",
+    skills: [
+      "Git & GitHub",
+      "VS Code & CLI Workflows",
+      "Netlify Static Builds",
+      "Custom Domain DNS (is-a.dev)",
     ],
   },
 ];
 
 export default function SkillsPage() {
   return (
-    <>
-      <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">Form 02 // Skills &amp; Learning</p>
-          <h1 className="page-title">
-            What I&apos;m <span className="gradient-text">Learning &amp; Practicing</span>
-          </h1>
-          <p className="lead-copy">
-            As a Class 7 student aiming for Software Engineering, I learn by building real
-            interactive web apps, AI experiments, and 3D graphics.
+    <section className="page-section">
+      <div className="container">
+        <div className="page-hero" data-reveal>
+          <p className="eyebrow-mono">[/ SKILLS // STACK &amp; DISCIPLINE /]</p>
+          <h1 className="page-display-title">Growing Step By Step In Code &amp; AI.</h1>
+          <p className="page-lead">
+            Every skill below represents hands-on practice — writing components, debugging builds,
+            customizing Three.js shaders/particles, and learning how real production web apps ship.
           </p>
         </div>
-      </section>
 
-      <section className="page-section" style={{ paddingTop: "1rem" }}>
-        <div className="container grid-2">
-          {SKILL_GROUPS.map((group) => (
-            <article key={group.title} className="glass-card card-interactive card-pad">
-              <span className={group.badgeClass}>{group.badge}</span>
-              <h2 style={{ marginTop: "0.85rem" }}>{group.title}</h2>
-              <p className="muted-text">{group.description}</p>
-              <ul className="clean-list">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+        <div className="skills-grid-two">
+          {SKILL_GROUPS.map((group, idx) => (
+            <article
+              key={group.code}
+              className={`pillar-card ${group.featured ? "pillar-card--featured" : ""}`}
+              data-reveal
+              style={{ transitionDelay: `${idx * 75}ms` }}
+            >
+              {group.featured && <span className="floating-top-badge">CORE FOCUS</span>}
+              <span className="pillar-tag">
+                [{group.code}] {group.badge}
+              </span>
+              <h2>{group.title}</h2>
+              <p className="pillar-summary">{group.description}</p>
+              <ul className="pillar-checklist">
+                {group.skills.map((skill) => (
+                  <li key={skill}>
+                    <span className="check-mint" aria-hidden="true">✓</span>
+                    <span>{skill}</span>
+                  </li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
 
-        <div className="container" style={{ marginTop: "2rem" }}>
-          <div className="hero-actions">
-            <Link href="/projects/" className="btn btn-primary">
-              See My Projects &rarr;
-            </Link>
-            <Link href="/about/" className="btn btn-outline">
-              Back to About
-            </Link>
-          </div>
+        <div className="section-center-cta" data-reveal>
+          <Link href="/projects/" className="btn-aurora">
+            See These Skills In Projects ↗
+          </Link>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -10,99 +10,108 @@ export const metadata: Metadata = {
   },
 };
 
+const PROJECTS = [
+  {
+    code: "01",
+    tag: "LIVE · NEXT.JS + THREE.JS",
+    title: "3D Telemetry Developer Portfolio",
+    description:
+      "Multi-page static Next.js 14 portfolio powered by a real-time Three.js emerald geodesic lattice & particle field, kinetic boot preloader, route transition overlays, and full SEO/AEO/GEO metadata.",
+    tags: ["Next.js 14", "Three.js", "TypeScript", "SEO / AEO / GEO"],
+    ctaLabel: "Inspect Source on GitHub ↗",
+    ctaHref: "https://github.com/onlyysajal/SAJAL",
+    external: true,
+    featured: true,
+  },
+  {
+    code: "02",
+    tag: "FOUNDATION · V1.0",
+    title: "Google-Style Search Profile Site",
+    description:
+      "My first personal static website built with pure HTML, CSS, and vanilla JavaScript — shipped on Netlify and verified directly in Google Search Console.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Netlify"],
+    ctaLabel: "Read Story ↗",
+    ctaHref: "/about/",
+    external: false,
+  },
+  {
+    code: "03",
+    tag: "OPEN SOURCE · GIT",
+    title: "Public Code Repository (onlyysajal/SAJAL)",
+    description:
+      "Maintained on GitHub to build disciplined commits, structured SEO documentation (`llms.txt`, `sitemap.xml`), and clean automated builds.",
+    tags: ["Git", "GitHub", "CI/CD", "is-a.dev DNS"],
+    ctaLabel: "Open GitHub Repo ↗",
+    ctaHref: "https://github.com/onlyysajal/SAJAL",
+    external: true,
+  },
+  {
+    code: "04",
+    tag: "IN PROGRESS · AI LAB",
+    title: "Student AI Utilities & Python Experiments",
+    description:
+      "Upcoming small interactive utilities combining modern frontend UI with Artificial Intelligence workflows, study helpers, and clean automation.",
+    tags: ["AI Concepts", "Python", "UI Craft"],
+    ctaLabel: "View Learning Roadmap ↗",
+    ctaHref: "/skills/",
+    external: false,
+  },
+];
+
 export default function ProjectsPage() {
   return (
-    <>
-      <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">Form 03 // Projects &amp; Lab</p>
-          <h1 className="page-title">
-            My Builds &amp; <span className="gradient-text">Learning Lab</span>
-          </h1>
-          <p className="lead-copy">
-            Every project I ship helps me sharpen my craft on the road to Software Engineering.
+    <section className="page-section">
+      <div className="container">
+        <div className="page-hero" data-reveal>
+          <p className="eyebrow-mono">[/ PROJECTS // PORTFOLIO &amp; BUILDS /]</p>
+          <h1 className="page-display-title">Shipping Authentic Builds Early.</h1>
+          <p className="page-lead">
+            No inflated agency numbers — just real student builds, source repositories, and ongoing
+            experiments in Three.js, Next.js, and Artificial Intelligence.
           </p>
         </div>
-      </section>
 
-      <section className="page-section" style={{ paddingTop: "1rem" }}>
-        <div className="container grid-2">
-          <article className="glass-card card-interactive card-pad">
-            <span className="tag tag-green">Live · v3.0 Anime Cyber</span>
-            <h2 style={{ marginTop: "0.85rem" }}>3D Demon Slayer Theme Portfolio</h2>
-            <p className="muted-text">
-              Multipage Next.js &amp; Three.js portfolio featuring 3D falling sakura petals,
-              Day &amp; Night anime skies, katana-slash click animations, and custom
-              cursor motion across all devices.
-            </p>
-            <div className="tag-row">
-              <span className="tag">Next.js</span>
-              <span className="tag">Three.js</span>
-              <span className="tag tag-crimson">Anime Cyber FX</span>
-              <span className="tag">Responsive</span>
-            </div>
-            <div className="hero-actions" style={{ marginTop: "1.25rem" }}>
-              <a
-                className="btn btn-primary btn-sm"
-                href="https://github.com/onlyysajal/SAJAL"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Source on GitHub
-              </a>
-            </div>
-          </article>
+        <div className="skills-grid-two">
+          {PROJECTS.map((project, i) => (
+            <article
+              key={project.code}
+              className={`pillar-card ${project.featured ? "pillar-card--featured" : ""}`}
+              data-reveal
+              style={{ transitionDelay: `${i * 75}ms` }}
+            >
+              {project.featured && <span className="floating-top-badge">FEATURED BUILD</span>}
+              <span className="pillar-tag">
+                [{project.code}] {project.tag}
+              </span>
+              <h2>{project.title}</h2>
+              <p className="pillar-summary">{project.description}</p>
 
-          <article className="glass-card card-interactive card-pad">
-            <span className="tag">Completed · v1.0</span>
-            <h2 style={{ marginTop: "0.85rem" }}>Google-Style Personal Website</h2>
-            <p className="muted-text">
-              My first launched personal website designed with a clean Google Material
-              inspired layout, deployed on Netlify, and verified with Google Search
-              Console &amp; JSON-LD structured data.
-            </p>
-            <div className="tag-row">
-              <span className="tag">HTML5</span>
-              <span className="tag">CSS3</span>
-              <span className="tag">SEO &amp; Sitemap</span>
-              <span className="tag">Netlify</span>
-            </div>
-          </article>
+              <div className="stack-chip-row">
+                {project.tags.map((t) => (
+                  <span key={t} className="stack-chip">
+                    {t}
+                  </span>
+                ))}
+              </div>
 
-          <article className="glass-card card-interactive card-pad">
-            <span className="tag">Open Source</span>
-            <h2 style={{ marginTop: "0.85rem" }}>onlyysajal/SAJAL Repository</h2>
-            <p className="muted-text">
-              My personal GitHub repository where I practice real Git commits, version
-              history, and maintaining my live portfolio codebase.
-            </p>
-            <div className="hero-actions" style={{ marginTop: "1.25rem" }}>
-              <a
-                className="btn btn-tonal btn-sm"
-                href="https://github.com/onlyysajal/SAJAL"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open Repository &rarr;
-              </a>
-            </div>
-          </article>
-
-          <article className="glass-card card-interactive card-pad">
-            <span className="tag tag-amber">Learning Lab · Upcoming</span>
-            <h2 style={{ marginTop: "0.85rem" }}>AI &amp; Interactive JS Experiments</h2>
-            <p className="muted-text">
-              Next up in my Class 7 coding practice: mini JavaScript logic games,
-              interactive Three.js scenes, and beginner AI study/prompt tools.
-            </p>
-            <div className="hero-actions" style={{ marginTop: "1.25rem" }}>
-              <Link href="/contact/" className="btn btn-outline btn-sm">
-                Suggest a Project Idea
-              </Link>
-            </div>
-          </article>
+              {project.external ? (
+                <a
+                  href={project.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={project.featured ? "btn-aurora btn-block" : "btn-dark-card btn-block"}
+                >
+                  {project.ctaLabel}
+                </a>
+              ) : (
+                <Link href={project.ctaHref} className="btn-dark-card btn-block">
+                  {project.ctaLabel}
+                </Link>
+              )}
+            </article>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import AnimeClickFX from "@/components/AnimeClickFX";
-import BackgroundMusic from "@/components/BackgroundMusic";
 import CursorMotion from "@/components/CursorMotion";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import ScreenTransition from "@/components/ScreenTransition";
 import ThreeCanvas from "@/components/ThreeCanvas";
 import "./globals.css";
 
@@ -29,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050816",
+  themeColor: "#060811",
 };
 
 const SITE_URL = "https://sajalsrivastava.is-a.dev";
@@ -213,8 +212,7 @@ export default function RootLayout({
         />
         <ThreeCanvas />
         <CursorMotion />
-        <AnimeClickFX />
-        <BackgroundMusic />
+        <ScreenTransition />
         <div className="app-shell">
           <Navbar />
           <main className="main-content">{children}</main>

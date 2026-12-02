@@ -3,31 +3,8 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-interface PetalData {
-  mesh: THREE.Mesh;
-  speedY: number;
-  speedX: number;
-  swayFreq: number;
-  swayAmp: number;
-  rotSpeedX: number;
-  rotSpeedY: number;
-  rotSpeedZ: number;
-  phase: number;
-}
-
-function createSakuraPetalGeometry(): THREE.ShapeGeometry {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, -0.14);
-  shape.bezierCurveTo(0.11, -0.09, 0.14, 0.04, 0.06, 0.13);
-  shape.lineTo(0, 0.085);
-  shape.lineTo(-0.06, 0.13);
-  shape.bezierCurveTo(-0.14, 0.04, -0.11, -0.09, 0, -0.14);
-  return new THREE.ShapeGeometry(shape, 6);
-}
-
 export default function ThreeCanvas() {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const bgParallaxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -43,7 +20,7 @@ export default function ThreeCanvas() {
       0.1,
       100
     );
-    camera.position.set(0, 0, isMobile ? 8.6 : 6.8);
+    camera.position.set(0, 0, isMobile ? 9.8 : 7.8);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -65,191 +42,191 @@ export default function ThreeCanvas() {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
       return isLight
         ? {
-            particle: 0xfde047,
-            petalColors: [0xf9a8d4, 0xf472b6, 0xfbcfe8, 0xfda4af],
+            cyan: 0x0284c7,
+            mint: 0x059669,
+            particles: 0x0ea5e9,
+            knotOpacity: 0.14,
+            ringOpacity: 0.2,
+            particleOpacity: 0.42,
           }
         : {
-            particle: 0xfef08a,
-            petalColors: [0xfda4af, 0xf9a8d4, 0xfbcfe8, 0xf472b6],
+            cyan: 0x22d3ee,
+            mint: 0x34d399,
+            particles: 0x67e8f9,
+            knotOpacity: 0.15,
+            ringOpacity: 0.24,
+            particleOpacity: 0.65,
           };
     };
 
     let palette = getPalette();
 
-    // 1. Three.js 3D Falling Sakura Petals (Mid amount for clean visual balance)
-    const petalGeo = createSakuraPetalGeometry();
-    const petalMats = palette.petalColors.map(
-      (hex) =>
-        new THREE.MeshBasicMaterial({
-          color: hex,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: 0.88,
-        })
-    );
+    // 1. Original Kinetic Knot Sculpture (right/upper orbital quadrant)
+    const sculptureGroup = new THREE.Group();
+    sculptureGroup.position.set(isMobile ? 0 : 2.6, isMobile ? 1.5 : 0.15, -1.8);
+    scene.add(sculptureGroup);
 
-    const petalCount = isMobile ? 24 : 48;
-    const petals: PetalData[] = [];
-    const petalGroup = new THREE.Group();
-    scene.add(petalGroup);
-
-    const spawnBounds = { x: 10.5, y: 7.2, z: 5.0 };
-
-    for (let i = 0; i < petalCount; i++) {
-      const mat = petalMats[i % petalMats.length];
-      const mesh = new THREE.Mesh(petalGeo, mat);
-      const scale = 0.62 + Math.random() * 0.72;
-      mesh.scale.set(scale, scale, scale);
-      mesh.position.set(
-        (Math.random() - 0.5) * spawnBounds.x * 2,
-        (Math.random() - 0.5) * spawnBounds.y * 2,
-        (Math.random() - 0.5) * spawnBounds.z - 0.3
-      );
-      mesh.rotation.set(
-        Math.random() * Math.PI,
-        Math.random() * Math.PI,
-        Math.random() * Math.PI
-      );
-      petalGroup.add(mesh);
-
-      petals.push({
-        mesh,
-        speedY: 0.011 + Math.random() * 0.015,
-        speedX: -0.004 - Math.random() * 0.008,
-        swayFreq: 0.85 + Math.random() * 1.25,
-        swayAmp: 0.007 + Math.random() * 0.012,
-        rotSpeedX: (Math.random() - 0.5) * 0.028,
-        rotSpeedY: (Math.random() - 0.5) * 0.032,
-        rotSpeedZ: (Math.random() - 0.5) * 0.022,
-        phase: Math.random() * Math.PI * 2,
-      });
-    }
-
-    // 2. Subtle Ambient Fireflies / Sunlit Motes
-    const particleCount = isMobile ? 75 : 150;
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 19;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 13;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 9 - 2;
-    }
-
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      color: palette.particle,
-      size: isMobile ? 0.05 : 0.04,
+    const knotGeo = new THREE.TorusKnotGeometry(1.42, 0.34, 96, 14, 2, 3);
+    const knotWireGeo = new THREE.WireframeGeometry(knotGeo);
+    const knotMat = new THREE.LineBasicMaterial({
+      color: palette.cyan,
       transparent: true,
-      opacity: 0.52,
+      opacity: palette.knotOpacity,
     });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particles);
+    const knotMesh = new THREE.LineSegments(knotWireGeo, knotMat);
+    sculptureGroup.add(knotMesh);
 
-    const targetPointer = { x: 0, y: 0 };
-    const currentPointer = { x: 0, y: 0 };
-    let pointerVelocityX = 0;
+    const haloGeo = new THREE.TorusGeometry(2.55, 0.012, 8, 108);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: palette.mint,
+      transparent: true,
+      opacity: palette.ringOpacity,
+    });
+    const haloRing = new THREE.Mesh(haloGeo, haloMat);
+    haloRing.rotation.set(Math.PI * 0.4, 0.3, 0);
+    sculptureGroup.add(haloRing);
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (reducedMotion) return;
-      const nextX = (e.clientX / window.innerWidth) * 2 - 1;
-      const nextY = -(e.clientY / window.innerHeight) * 2 + 1;
-      pointerVelocityX = Math.max(-0.07, Math.min(0.07, (nextX - targetPointer.x) * 0.55));
-      targetPointer.x = nextX;
-      targetPointer.y = nextY;
-    };
+    const orbitDotGeo = new THREE.OctahedronGeometry(0.11, 0);
+    const orbitDotMat = new THREE.MeshBasicMaterial({
+      color: palette.cyan,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.7,
+    });
+    const orbitSatellite = new THREE.Mesh(orbitDotGeo, orbitDotMat);
+    sculptureGroup.add(orbitSatellite);
 
-    const handleResize = () => {
-      const mobileNow = window.innerWidth < 768;
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.position.z = mobileNow ? 8.6 : 6.8;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
+    // 2. Dual-Tone Star & Particle Constellation
+    const starCount = isMobile ? 150 : 320;
+    const starPositions = new Float32Array(starCount * 3);
+    const starSeeds = new Float32Array(starCount);
+    for (let i = 0; i < starCount; i++) {
+      starPositions[i * 3] = (Math.random() - 0.5) * 18;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 1;
+      starSeeds[i] = Math.random() * Math.PI * 2;
+    }
 
-    const themeObserver = new MutationObserver(() => {
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: palette.particles,
+      size: isMobile ? 0.055 : 0.045,
+      transparent: true,
+      opacity: palette.particleOpacity,
+      depthWrite: false,
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    const observer = new MutationObserver(() => {
       palette = getPalette();
-      particlesMat.color.setHex(palette.particle);
-      petalMats.forEach((mat, idx) => {
-        mat.color.setHex(palette.petalColors[idx % palette.petalColors.length]);
-      });
+      knotMat.color.setHex(palette.cyan);
+      knotMat.opacity = palette.knotOpacity;
+      haloMat.color.setHex(palette.mint);
+      haloMat.opacity = palette.ringOpacity;
+      orbitDotMat.color.setHex(palette.cyan);
+      starMat.color.setHex(palette.particles);
+      starMat.opacity = palette.particleOpacity;
     });
-
-    themeObserver.observe(document.documentElement, {
+    observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("resize", handleResize);
+    const targetPointer = { x: 0, y: 0 };
+    const currentPointer = { x: 0, y: 0 };
+    let targetScroll = window.scrollY;
+    let currentScroll = window.scrollY;
+
+    const onPointerMove = (e: PointerEvent) => {
+      targetPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+
+    const onScroll = () => {
+      targetScroll = window.scrollY;
+    };
+
+    const onResize = () => {
+      const mobileNow = window.innerWidth < 768;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.position.z = mobileNow ? 9.8 : 7.8;
+      camera.updateProjectionMatrix();
+      sculptureGroup.position.x = mobileNow ? 0 : 2.6;
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
 
     const clock = new THREE.Clock();
-    let frameId = 0;
+    let rafId = 0;
 
-    const animate = () => {
-      frameId = window.requestAnimationFrame(animate);
+    const renderFrame = () => {
       const elapsed = clock.getElapsedTime();
-
-      currentPointer.x += (targetPointer.x - currentPointer.x) * 0.06;
-      currentPointer.y += (targetPointer.y - currentPointer.y) * 0.06;
-      pointerVelocityX *= 0.92;
+      currentPointer.x += (targetPointer.x - currentPointer.x) * 0.05;
+      currentPointer.y += (targetPointer.y - currentPointer.y) * 0.05;
+      currentScroll += (targetScroll - currentScroll) * 0.06;
 
       if (!reducedMotion) {
-        // Subtle parallax shift on the anime background artwork
-        if (bgParallaxRef.current) {
-          const px = -currentPointer.x * 10;
-          const py = currentPointer.y * 8;
-          bgParallaxRef.current.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1.04)`;
+        const scrollRatio = Math.min(currentScroll / 1600, 1.6);
+
+        knotMesh.rotation.y = elapsed * 0.16 + currentPointer.x * 0.35;
+        knotMesh.rotation.x = elapsed * 0.1 - currentPointer.y * 0.25 + scrollRatio * 0.45;
+        haloRing.rotation.z = elapsed * 0.22;
+
+        const orbitAngle = elapsed * 0.75;
+        orbitSatellite.position.set(
+          Math.cos(orbitAngle) * 2.55,
+          Math.sin(orbitAngle) * 1.1,
+          Math.sin(orbitAngle) * 1.25
+        );
+        orbitSatellite.rotation.y = elapsed * 1.5;
+
+        sculptureGroup.position.y =
+          (window.innerWidth < 768 ? 1.5 : 0.15) +
+          Math.sin(elapsed * 0.85) * 0.12 -
+          scrollRatio * 0.55;
+
+        stars.rotation.y = elapsed * 0.015 + currentPointer.x * 0.08;
+        stars.rotation.x = currentPointer.y * 0.05;
+
+        const posAttr = starGeo.getAttribute("position") as THREE.BufferAttribute;
+        for (let i = 0; i < starCount; i++) {
+          const idx = i * 3 + 1;
+          posAttr.array[idx] += Math.sin(elapsed * 0.75 + starSeeds[i]) * 0.0012;
         }
+        posAttr.needsUpdate = true;
 
-        // Falling 3D Sakura Petals
-        for (let i = 0; i < petals.length; i++) {
-          const p = petals[i];
-          p.mesh.position.y -= p.speedY;
-          p.mesh.position.x +=
-            p.speedX +
-            Math.sin(elapsed * p.swayFreq + p.phase) * p.swayAmp +
-            pointerVelocityX * 0.42;
-          p.mesh.rotation.x += p.rotSpeedX;
-          p.mesh.rotation.y += p.rotSpeedY;
-          p.mesh.rotation.z += p.rotSpeedZ;
-
-          if (p.mesh.position.y < -spawnBounds.y) {
-            p.mesh.position.y = spawnBounds.y;
-            p.mesh.position.x = (Math.random() - 0.5) * spawnBounds.x * 2;
-          }
-          if (p.mesh.position.x < -spawnBounds.x - 1) {
-            p.mesh.position.x = spawnBounds.x;
-          } else if (p.mesh.position.x > spawnBounds.x + 1) {
-            p.mesh.position.x = -spawnBounds.x;
-          }
-        }
-
-        particles.rotation.y = elapsed * 0.02 + currentPointer.x * 0.06;
-        particles.rotation.x = currentPointer.y * 0.04;
-
-        camera.position.x = currentPointer.x * 0.26;
-        camera.position.y = currentPointer.y * 0.2;
+        camera.position.x = currentPointer.x * 0.35;
+        camera.position.y = currentPointer.y * 0.22;
         camera.lookAt(0, 0, 0);
       }
 
       renderer.render(scene, camera);
+      rafId = window.requestAnimationFrame(renderFrame);
     };
 
-    animate();
+    renderFrame();
 
     return () => {
-      window.cancelAnimationFrame(frameId);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("resize", handleResize);
-      themeObserver.disconnect();
-
-      petalGeo.dispose();
-      petalMats.forEach((m) => m.dispose());
-      particlesGeo.dispose();
-      particlesMat.dispose();
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      knotGeo.dispose();
+      knotWireGeo.dispose();
+      knotMat.dispose();
+      haloGeo.dispose();
+      haloMat.dispose();
+      orbitDotGeo.dispose();
+      orbitDotMat.dispose();
+      starGeo.dispose();
+      starMat.dispose();
       renderer.dispose();
-
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -257,16 +234,10 @@ export default function ThreeCanvas() {
   }, []);
 
   return (
-    <div className="anime-world" aria-hidden="true">
-      {/* Night & Day Anime Illustrated Backgrounds */}
-      <div ref={bgParallaxRef} className="anime-bg-parallax">
-        <div className="anime-bg-layer anime-bg-night" />
-        <div className="anime-bg-layer anime-bg-day" />
-      </div>
-      <div className="anime-bg-scrim" />
-      <div className="cyber-grid-floor" />
-
-      {/* Three.js WebGL Layer (Mid-Amount Falling 3D Sakura Petals + Ambient Particles) */}
+    <div className="scene-backdrop" aria-hidden="true">
+      <div className="ambient-radial ambient-radial--top" />
+      <div className="ambient-radial ambient-radial--bottom" />
+      <div className="dot-matrix-overlay" />
       <div ref={mountRef} className="three-canvas-layer" />
     </div>
   );
