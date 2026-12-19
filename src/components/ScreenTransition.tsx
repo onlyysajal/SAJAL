@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 const PAGE_LABELS: Record<string, string> = {
   "/": "HOME",
-  "/about": "ABOUT",
+  "/about": "MY STORY",
   "/skills": "SKILLS",
   "/projects": "PROJECTS",
   "/contact": "CONTACT",
@@ -14,13 +14,6 @@ const PAGE_LABELS: Record<string, string> = {
 function getRouteLabel(path: string): string {
   const clean = path === "/" ? "/" : path.replace(/\/$/, "");
   return PAGE_LABELS[clean] || "PAGE";
-}
-
-function getTelemetryStage(pct: number): string {
-  if (pct < 28) return "BOOTING CORE [ 01 ]";
-  if (pct < 62) return "INIT 3D FIELD [ 02 ]";
-  if (pct < 92) return "SYNCING ROUTES [ 03 ]";
-  return "SYSTEM READY [ 04 ]";
 }
 
 export default function ScreenTransition() {
@@ -33,7 +26,7 @@ export default function ScreenTransition() {
 
   const [routeLabel, setRouteLabel] = useState<string | null>(null);
 
-  // Smooth 01 -> 100 boot loader animation before revealing the portfolio
+  // Clean 01 -> 100 boot loader
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
@@ -44,12 +37,11 @@ export default function ScreenTransition() {
     setProgress(1);
     let frame = 0;
     const start = performance.now();
-    const duration = 1850;
+    const duration = 1250;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(elapsed / duration, 1);
-      // Smooth sine-in-out progression so 01..100 visibly counts every phase cleanly
       const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const nextValue = Math.max(1, Math.min(100, Math.round(1 + eased * 99)));
       setProgress(nextValue);
@@ -59,8 +51,8 @@ export default function ScreenTransition() {
       } else {
         window.setTimeout(() => {
           setBootFading(true);
-          window.setTimeout(() => setBootVisible(false), 420);
-        }, 180);
+          window.setTimeout(() => setBootVisible(false), 360);
+        }, 120);
       }
     };
 
@@ -68,14 +60,13 @@ export default function ScreenTransition() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Listen for explicit route-loading triggers (used by scroll-to-next portal)
   useEffect(() => {
     let hideTimer: number | undefined;
     const onManualTrigger = (e: Event) => {
       const label = (e as CustomEvent<{ label?: string }>).detail?.label || "NEXT";
       setRouteLabel(label);
       window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(() => setRouteLabel(null), 650);
+      hideTimer = window.setTimeout(() => setRouteLabel(null), 600);
     };
 
     window.addEventListener("sajal-route-loading", onManualTrigger);
@@ -85,7 +76,6 @@ export default function ScreenTransition() {
     };
   }, []);
 
-  // Route transition overlay ("LOADING ABOUT..") whenever route changes
   useEffect(() => {
     if (prevPathRef.current === null) {
       prevPathRef.current = pathname;
@@ -98,11 +88,10 @@ export default function ScreenTransition() {
     if (reducedMotion) return;
 
     setRouteLabel(getRouteLabel(pathname));
-    const timer = window.setTimeout(() => setRouteLabel(null), 480);
+    const timer = window.setTimeout(() => setRouteLabel(null), 420);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
-  // Global scroll-reveal IntersectionObserver
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (!elements.length) return;
@@ -122,14 +111,13 @@ export default function ScreenTransition() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
 
-  // Vertical scroll progress bar readout
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -143,7 +131,7 @@ export default function ScreenTransition() {
 
   const dismissBoot = () => {
     setBootFading(true);
-    window.setTimeout(() => setBootVisible(false), 260);
+    window.setTimeout(() => setBootVisible(false), 220);
   };
 
   return (
@@ -156,24 +144,14 @@ export default function ScreenTransition() {
           aria-label={`Loading portfolio ${progress} percent`}
         >
           <div className="preloader-center-stack">
-            <span className="preloader-brand-tag">SAJAL SRIVASTAVA // 3D LAB</span>
             <div className="preloader-track">
-              <div
-                className="preloader-fill"
-                style={{ width: `${progress}%` }}
-              />
+              <div className="preloader-fill" style={{ width: `${progress}%` }} />
             </div>
-            <span className="preloader-hint">INITIALIZING INTERACTIVE EXPERIENCE</span>
           </div>
 
           <div className="preloader-telemetry">
-            <div className="telemetry-tag">
-              <span className="pulse-dot" />
-              <span>{getTelemetryStage(progress)}</span>
-            </div>
             <div className="telemetry-counter">
               {String(progress).padStart(2, "0")}
-              <span className="telemetry-percent">%</span>
             </div>
           </div>
 
@@ -185,23 +163,20 @@ export default function ScreenTransition() {
               dismissBoot();
             }}
           >
-            Skip →
+            Skip
           </button>
         </div>
       )}
 
       {routeLabel && (
         <div className="route-loader" aria-live="polite">
-          <div className="route-loader-card">
-            <span className="pulse-dot pulse-dot--lg" />
-            <div className="route-loader-text">
-              <span>LOADING</span>{" "}
-              <span className="route-loader-accent">{routeLabel}</span>
-              <span className="route-loader-dots">
-                <span>.</span>
-                <span>.</span>
-              </span>
-            </div>
+          <div className="route-loader-text">
+            <span>LOADING</span>{" "}
+            <span className="route-loader-accent">{routeLabel}</span>
+            <span className="route-loader-dots">
+              <span>.</span>
+              <span>.</span>
+            </span>
           </div>
         </div>
       )}

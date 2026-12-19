@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import CursorMotion from "@/components/CursorMotion";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import PullCordTheme from "@/components/PullCordTheme";
 import ScreenTransition from "@/components/ScreenTransition";
 import ThreeCanvas from "@/components/ThreeCanvas";
 import "./globals.css";
@@ -28,7 +29,7 @@ const jetbrains = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#060811",
+  themeColor: "#f5f4ef",
 };
 
 const SITE_URL = "https://sajalsrivastava.is-a.dev";
@@ -202,7 +203,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body>
@@ -215,6 +216,7 @@ export default function RootLayout({
         <ScreenTransition />
         <div className="app-shell">
           <Navbar />
+          <PullCordTheme />
           <main className="main-content">{children}</main>
           <Footer />
         </div>

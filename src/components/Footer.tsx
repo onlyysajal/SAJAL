@@ -39,7 +39,7 @@ const NEXT_ROUTE_MAP: Record<string, NextRouteInfo> = {
   "/contact": {
     step: "05 / 05",
     label: "HOME",
-    subtitle: "Return to the 3D overview & quick answers",
+    subtitle: "Return to the 3D Doors & editorial overview",
     href: "/",
   },
 };
@@ -73,7 +73,6 @@ export default function Footer() {
     }, 240);
   }, [nextRoute.href, nextRoute.label, router]);
 
-  // Reset portal state whenever route changes
   useEffect(() => {
     navLockedRef.current = false;
     armedRef.current = false;
@@ -92,7 +91,6 @@ export default function Footer() {
     return () => window.clearTimeout(armTimer);
   }, [pathname]);
 
-  // Scroll + bottom overscroll listener for auto-transition to next page
   useEffect(() => {
     const clearAutoFill = () => {
       if (holdTimerRef.current) {
@@ -209,6 +207,27 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer-cta-band" data-reveal>
+          <span className="footer-availability">
+            <span className="pulse-dot" /> OPEN TO CODING &amp; COLLABORATIONS
+          </span>
+          <h2 className="footer-cta-heading">
+            Have an idea? <span>Let&apos;s build &amp; learn together.</span>
+          </h2>
+          <p className="footer-cta-copy">
+            I&apos;m a Class 7 student from Kanpur exploring web development, Three.js 3D graphics,
+            and Artificial Intelligence — tell me what you&apos;re building or reach out anytime.
+          </p>
+          <div className="footer-cta-actions">
+            <Link href="/contact/" className="btn-paper-pill">
+              Get in touch ↗
+            </Link>
+            <Link href="/projects/" className="footer-inline-link">
+              See my work
+            </Link>
+          </div>
+        </div>
+
         {/* AUTO-SCROLL NEXT PAGE PORTAL */}
         <div
           className={`scroll-portal-card ${atBottom ? "is-charging" : ""}`}
@@ -233,7 +252,7 @@ export default function Footer() {
                   : "SCROLL DOWN TO AUTO-ADVANCE"}
               </span>
               <h3 className="scroll-portal-title">
-                Next Section: <span className="text-aurora">{nextRoute.label}</span>
+                Next Page: <span className="text-amber-ink">{nextRoute.label}</span>
               </h3>
               <p className="scroll-portal-sub">{nextRoute.subtitle}</p>
             </div>
@@ -262,12 +281,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* CLEAN 3-COLUMN FOOTER DIRECTORY */}
+        {/* CLEAN 3-COLUMN DIRECTORY */}
         <div className="footer-columns">
           <div className="footer-col">
             <span className="footer-col-title">EXPLORE</span>
             <Link href="/">HOME</Link>
-            <Link href="/about/">ABOUT</Link>
+            <Link href="/about/">MY STORY</Link>
             <Link href="/skills/">SKILLS</Link>
             <Link href="/projects/">PROJECTS</Link>
             <Link href="/contact/">CONTACT</Link>
